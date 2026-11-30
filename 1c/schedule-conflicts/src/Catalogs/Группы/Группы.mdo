@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="6ffd81ed-8366-4e53-87ca-7c90866f7998">
+  <producedTypes>
+    <objectType typeId="7f06c152-1fa8-43f5-9565-edb94ae87199" valueTypeId="8091131b-ac2c-4708-bd51-3a856ae33572"/>
+    <refType typeId="70c42478-9af7-4f54-bd8c-3971fef17383" valueTypeId="776239b1-25d3-49cb-b8f3-a407526c31a9"/>
+    <selectionType typeId="52135da4-09a6-4a57-ac62-6e9539d2e1d9" valueTypeId="c1a9b0fc-6b89-4f10-855c-f6e48ddaac98"/>
+    <listType typeId="c62a7f60-b5f4-48ae-8263-fc2ecad39d67" valueTypeId="36494a17-c5c8-4778-89c5-7ef48c12fa17"/>
+    <managerType typeId="ccabe670-4c92-49c8-bec4-c018cbddd199" valueTypeId="5039595d-2507-4858-b79d-8a83b1423eb9"/>
+  </producedTypes>
+  <name>Группы</name>
+  <synonym>
+    <key>ru</key>
+    <value>Группы</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.Группы.StandardAttribute.Code</inputByString>
+  <inputByString>Catalog.Группы.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>100</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <attributes uuid="946cab33-7768-4d2d-a217-4893bf7e9855">
+    <name>Численность</name>
+    <synonym>
+      <key>ru</key>
+      <value>Численность</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+</mdclass:Catalog>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="4e5eaed2-a6c0-4f1c-b425-5c8cf6d67136">
+  <producedTypes>
+    <objectType typeId="26fde9d7-6413-4110-afc4-8d2622ac3627" valueTypeId="61c153ea-bcde-4502-8db8-aa70b7bc3c2b"/>
+    <refType typeId="45f658a4-d895-4334-b409-6eec36dd35ba" valueTypeId="030eab8a-afa2-4a8d-be9a-91dd61c19f23"/>
+    <selectionType typeId="39d7b6a1-1ba8-4bc9-bf84-3c3ec6b0628c" valueTypeId="187b0f96-cd2e-4ffb-9822-05863fa4c29e"/>
+    <listType typeId="ebb2ddf1-d73a-4013-ae3f-aad393d240dc" valueTypeId="8820145e-8a96-47ed-a26c-8d5a1cb07dcf"/>
+    <managerType typeId="3fa4d1ae-dc18-449d-b804-6b3b5b560e0c" valueTypeId="911a7734-59e4-41e5-ab61-f6c548913341"/>
+  </producedTypes>
+  <name>СеткаПар</name>
+  <synonym>
+    <key>ru</key>
+    <value>Сетка пар</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.СеткаПар.StandardAttribute.Code</inputByString>
+  <inputByString>Catalog.СеткаПар.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>25</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <attributes uuid="421e667a-9ab4-497c-abce-f5e5a369f616">
+    <name>НомерПары</name>
+    <synonym>
+      <key>ru</key>
+      <value>Номер пары</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>2</precision>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="ef2c4d29-fc73-43b6-90b2-aa666589ddcb">
+    <name>Начало</name>
+    <synonym>
+      <key>ru</key>
+      <value>Начало</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>Time</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+  <attributes uuid="00716df1-55eb-4c86-9889-e183afbc9ba8">
+    <name>Окончание</name>
+    <synonym>
+      <key>ru</key>
+      <value>Окончание</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>Time</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <dataHistory>Use</dataHistory>
+  </attributes>
+</mdclass:Catalog>
