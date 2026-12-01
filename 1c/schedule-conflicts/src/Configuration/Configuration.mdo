@@ -42,6 +42,9 @@
   <catalogs>Catalog.Аудитории</catalogs>
   <catalogs>Catalog.Группы</catalogs>
   <catalogs>Catalog.Дисциплины</catalogs>
+  <catalogs>Catalog.Занятия</catalogs>
   <catalogs>Catalog.Преподаватели</catalogs>
   <catalogs>Catalog.СеткаПар</catalogs>
+  <documents>Document.Расписание</documents>
+  <enums>Enum.СостоянияРасписания</enums>
 </mdclass:Configuration>
