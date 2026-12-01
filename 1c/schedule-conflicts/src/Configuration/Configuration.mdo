@@ -40,4 +40,8 @@
     <languageCode>ru</languageCode>
   </languages>
   <catalogs>Catalog.Аудитории</catalogs>
+  <catalogs>Catalog.Группы</catalogs>
+  <catalogs>Catalog.Дисциплины</catalogs>
+  <catalogs>Catalog.Преподаватели</catalogs>
+  <catalogs>Catalog.СеткаПар</catalogs>
 </mdclass:Configuration>

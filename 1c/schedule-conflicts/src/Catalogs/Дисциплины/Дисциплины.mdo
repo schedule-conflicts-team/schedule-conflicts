@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="35ebc775-4a3d-49d2-bae3-bbe7f1034fb8">
+  <producedTypes>
+    <objectType typeId="67434ccb-68b5-4436-8a0d-9113a8d245bd" valueTypeId="c0088cea-04de-4982-9b68-a17681f70a6d"/>
+    <refType typeId="21208084-4063-46f6-80d9-521bc02e7aef" valueTypeId="bacae3fd-4bf4-441e-8502-76debe21aa2a"/>
+    <selectionType typeId="025de024-00cc-4335-ba0b-d7ca3ee0d946" valueTypeId="f193b5df-058d-42e1-82df-29340c13dc7d"/>
+    <listType typeId="7333945f-78e4-446e-87ec-506bc83ab323" valueTypeId="150687eb-7f43-41fb-b682-5f7425f7aa6e"/>
+    <managerType typeId="659504ca-774e-4e87-9d4e-8ad90e14ec3b" valueTypeId="a54d7af3-99ae-418e-8d27-b1c5f6389cca"/>
+  </producedTypes>
+  <name>Дисциплины</name>
+  <synonym>
+    <key>ru</key>
+    <value>Дисциплины</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.Дисциплины.StandardAttribute.Code</inputByString>
+  <inputByString>Catalog.Дисциплины.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>100</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+</mdclass:Catalog>

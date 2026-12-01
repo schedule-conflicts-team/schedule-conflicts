@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="563e0e7e-1896-4f2c-98ef-2d6244222cc6">
+  <producedTypes>
+    <objectType typeId="23196b8b-d806-41d5-af82-85c35ee1e95c" valueTypeId="87151ab2-2247-48a4-b36c-eb1efc31b546"/>
+    <refType typeId="bef29ae1-20a9-4019-b092-9a90b670a4bf" valueTypeId="67464db9-fd76-4360-8cc3-e5322c2f5046"/>
+    <selectionType typeId="5c3752e0-995d-4c67-b495-685d6b37f642" valueTypeId="47434e69-5276-4539-9d1b-a582013bd3db"/>
+    <listType typeId="e041bcd6-d963-4d6f-b361-c8b46643c5dc" valueTypeId="42ae2fbd-7704-496a-9850-762b170868d6"/>
+    <managerType typeId="94ea2939-25dc-4351-bb0c-1cb77785da9d" valueTypeId="1009be8f-d5c1-4d2b-a417-bc5a8fb2f34c"/>
+  </producedTypes>
+  <name>Преподаватели</name>
+  <synonym>
+    <key>ru</key>
+    <value>Преподаватели</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.Преподаватели.StandardAttribute.Code</inputByString>
+  <inputByString>Catalog.Преподаватели.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>Use</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>Use</fullTextSearch>
+  <levelCount>2</levelCount>
+  <foldersOnTop>true</foldersOnTop>
+  <codeLength>9</codeLength>
+  <descriptionLength>100</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>true</checkUnique>
+  <autonumbering>true</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+</mdclass:Catalog>
