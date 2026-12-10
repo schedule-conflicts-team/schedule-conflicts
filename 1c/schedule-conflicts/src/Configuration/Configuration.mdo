@@ -39,9 +39,11 @@
     </synonym>
     <languageCode>ru</languageCode>
   </languages>
+  <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
   <catalogs>Catalog.Аудитории</catalogs>
   <catalogs>Catalog.Группы</catalogs>
   <catalogs>Catalog.Дисциплины</catalogs>
   <catalogs>Catalog.Преподаватели</catalogs>
   <catalogs>Catalog.СеткаПар</catalogs>
+  <dataProcessors>DataProcessor.ИмпортСправочников</dataProcessors>
 </mdclass:Configuration>
