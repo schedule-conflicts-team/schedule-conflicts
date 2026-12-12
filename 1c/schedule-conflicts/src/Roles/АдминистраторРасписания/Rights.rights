@@ -10,12 +10,16 @@
 		<right><name>MainWindowModeNormal</name><value>true</value></right>
 	</object>
 	<object>
+		<name>Subsystem.Расписания</name>
+		<right><name>View</name><value>true</value></right>
+	</object>
+	<object>
 		<name>Document.Расписание</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>
 			<restrictionByCondition>
-				<condition>НЕ ПометкаУдаления И Состояние В (ЗНАЧЕНИЕ(Перечисление.СостоянияРасписания.НаСогласовании), ЗНАЧЕНИЕ(Перечисление.СостоянияРасписания.Согласовано))</condition>
+				<condition>ГДЕ НЕ ПометкаУдаления И Состояние В (ЗНАЧЕНИЕ(Перечисление.СостоянияРасписания.НаСогласовании), ЗНАЧЕНИЕ(Перечисление.СостоянияРасписания.Согласовано))</condition>
 			</restrictionByCondition>
 		</right>
 		<right><name>View</name><value>true</value></right>
@@ -30,7 +34,7 @@
 			<name>Read</name>
 			<value>true</value>
 			<restrictionByCondition>
-				<condition>ПоследнийУспешный И НЕ Расписание.ПометкаУдаления И Расписание.Состояние В (ЗНАЧЕНИЕ(Перечисление.СостоянияРасписания.НаСогласовании), ЗНАЧЕНИЕ(Перечисление.СостоянияРасписания.Согласовано))</condition>
+				<condition>ГДЕ ПоследнийУспешный И НЕ Расписание.ПометкаУдаления И Расписание.Состояние В (ЗНАЧЕНИЕ(Перечисление.СостоянияРасписания.НаСогласовании), ЗНАЧЕНИЕ(Перечисление.СостоянияРасписания.Согласовано))</condition>
 			</restrictionByCondition>
 		</right>
 	</object>
