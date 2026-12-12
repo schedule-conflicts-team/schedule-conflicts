@@ -40,6 +40,7 @@
     <languageCode>ru</languageCode>
   </languages>
   <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
+  <commonModules>CommonModule.ПроверкаКонфликтовРасписанияСервер</commonModules>
   <commonModules>CommonModule.ПроверкаДанныхЗанятийСервер</commonModules>
   <catalogs>Catalog.Аудитории</catalogs>
   <catalogs>Catalog.Группы</catalogs>
@@ -49,5 +50,6 @@
   <catalogs>Catalog.СеткаПар</catalogs>
   <documents>Document.Расписание</documents>
   <enums>Enum.СостоянияРасписания</enums>
+  <enums>Enum.ТипыКонфликтов</enums>
   <dataProcessors>DataProcessor.ИмпортСправочников</dataProcessors>
 </mdclass:Configuration>
