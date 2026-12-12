@@ -39,7 +39,10 @@
     </synonym>
     <languageCode>ru</languageCode>
   </languages>
+  <commonModules>CommonModule.ЗащитаСправочников</commonModules>
   <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
+  <eventSubscriptions>EventSubscription.ЗащитаСправочниковПередЗаписью</eventSubscriptions>
+  <eventSubscriptions>EventSubscription.ЗащитаСправочниковПередУдалением</eventSubscriptions>
   <catalogs>Catalog.Аудитории</catalogs>
   <catalogs>Catalog.Группы</catalogs>
   <catalogs>Catalog.Дисциплины</catalogs>

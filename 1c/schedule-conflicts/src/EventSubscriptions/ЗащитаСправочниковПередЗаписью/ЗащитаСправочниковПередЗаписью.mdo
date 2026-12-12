@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:EventSubscription xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0d3a2bc0-6f9f-40df-9d38-88f71bffb8c4">
+  <name>ЗащитаСправочниковПередЗаписью</name>
+  <synonym>
+    <key>ru</key>
+    <value>Защита справочников перед записью</value>
+  </synonym>
+  <source>
+    <types>CatalogObject.Преподаватели</types>
+    <types>CatalogObject.СеткаПар</types>
+    <types>CatalogObject.Дисциплины</types>
+    <types>CatalogObject.Группы</types>
+    <types>CatalogObject.Аудитории</types>
+  </source>
+  <event>BeforeWrite</event>
+  <handler>CommonModule.ЗащитаСправочников.ПередЗаписью</handler>
+</mdclass:EventSubscription>
