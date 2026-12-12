@@ -1,0 +1,843 @@
+# =============================================================================
+# API бэкенда учебного расписания. Контракт двух направлений обмена.
+# Публичное чтение: GET /api/schedule (сайт, без входа).
+# Служебный приём: POST /api/internal/publications (1С, служебный ключ).
+# Черновик для ревью. Целевое место в репозитории: api/backend.yaml.
+# =============================================================================
+openapi: 3.1.1
+info:
+  title: API бэкенда учебного расписания
+  version: 1.0.0
+  description: |
+    Контракт FastAPI-бэкенда для двух направлений.
+
+    - **Публичное чтение.** Сайт получает последнюю успешно сохранённую
+      публикацию расписания: занятия за выбранный период с совместными
+      фильтрами и значения для фильтров. Вход не требуется.
+    - **Служебный приём.** 1С после одобрения расписания отправляет полный
+      неизменный снимок публикации. Доступ только по служебному ключу.
+
+    Общие правила:
+    - Публикация полностью заменяет предыдущую. Частичные публикации недель
+      не принимаются.
+    - Новая версия видна сайту только после полного успешного сохранения.
+      При сбое сохранения прежняя копия остаётся доступной.
+    - Повтор той же публикации безопасен и не применяется заново.
+    - Устаревшая версия не вытесняет более новую.
+    - Черновики, комментарии согласования, результаты проверок, численность
+      групп и вместимость аудиторий через API не передаются.
+    - Ошибки обоих направлений описаны в формате RFC 9457
+      (application/problem+json) с расширением code. Машинная логика
+      потребителя строится по code и HTTP-статусу, а не по тексту detail.
+
+    Бизнес-проверки расписания (конфликты) выполняются в 1С. Бэкенд проверяет
+    служебный доступ, версию формата, структуру и целостность ссылок.
+    Семантика публикации и защиты обмена: docs/architecture/system.md,
+    разделы 5 и 6. Модель хранения 1С: docs/architecture/1c-data-model.md.
+servers:
+  - url: /
+    description: >
+      Тот же источник, что и публичный сайт. API доступен по префиксу /api/
+      через обратный прокси. Конкретный домен определяется при развёртывании.
+tags:
+  - name: Расписание (публичный API)
+    description: >
+      Чтение опубликованного расписания посетителем без входа. Потребитель:
+      публичный сайт на HTML/CSS/JS. Данные не зависят от доступности 1С.
+  - name: Приём публикаций (служебный API)
+    description: >
+      Приём полного снимка публикации от 1С. Потребитель: серверный код
+      публикации 1С. Требуется служебный ключ. Браузеру ключ не передаётся.
+
+paths:
+  # ---------------------------------------------------------------------------
+  # Публичное чтение расписания
+  # ---------------------------------------------------------------------------
+  /api/schedule:
+    get:
+      tags: [Расписание (публичный API)]
+      summary: Занятия за период с совместными фильтрами
+      operationId: getPublicSchedule
+      description: |
+        Возвращает последнюю успешно сохранённую публикацию и её занятия.
+        Занятия отфильтрованы по периоду и заданным фильтрам.
+
+        Правила выборки:
+        - Период задаётся date_from и date_to включительно. Неделя задаётся
+          диапазоном из семи дней. День задаётся равенством date_from и date_to.
+        - Фильтры group_id, teacher_id и audience_id применяются совместно
+          (логическое И). Занятие с несколькими группами попадает в выборку,
+          если хотя бы одна его группа совпадает с фильтром. Такое занятие
+          возвращается один раз со всеми своими группами.
+        - Значения filters собираются по всей публикации. Они не зависят от
+          выбранного периода и фильтров. Списки отсортированы по name.
+        - lessons отсортированы по date, затем time_start, затем id.
+        - Время занятий указывается в локальном настенном времени расписания,
+          без часового пояса. Сервер и клиент не переводят его в другие пояса.
+        - Неизвестный ID в фильтре даёт пустую выборку, а не ошибку.
+
+        Состояния, которые различает сайт:
+        - publication равен null: первой публикации ещё нет.
+        - publication задан, lessons пуст: пустая выборка.
+        - Любой неуспешный HTTP-ответ или сетевой сбой: техническая ошибка.
+          Запрос можно повторить с теми же параметрами.
+      security: []
+      parameters:
+        - name: date_from
+          in: query
+          required: true
+          description: Начало периода включительно, в формате YYYY-MM-DD.
+          schema:
+            type: string
+            format: date
+          example: '2026-12-07'
+        - name: date_to
+          in: query
+          required: true
+          description: >
+            Конец периода включительно, в формате YYYY-MM-DD. Должен быть не
+            раньше date_from. Равенство date_from и date_to задаёт один день.
+          schema:
+            type: string
+            format: date
+          example: '2026-12-13'
+        - name: group_id
+          in: query
+          required: false
+          description: Фильтр по группе. ID берётся из filters.groups.
+          schema:
+            type: string
+            format: uuid
+          example: 6ba7b816-9dad-11d1-80b4-00c04fd430c8
+        - name: teacher_id
+          in: query
+          required: false
+          description: Фильтр по преподавателю. ID берётся из filters.teachers.
+          schema:
+            type: string
+            format: uuid
+        - name: audience_id
+          in: query
+          required: false
+          description: Фильтр по аудитории. ID берётся из filters.auditoriums.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: |
+            Успешный ответ во всех штатных состояниях. Публикация есть, и
+            lessons может быть пуст. Либо публикации ещё нет: publication
+            равен null, filters и lessons пусты.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleResponse'
+              examples:
+                publishedFiltered:
+                  summary: Публикация есть. Неделя с фильтром по одной из двух групп занятия
+                  description: >
+                    Сквозной пример. В снимке есть занятие потока для групп
+                    ЭФБО-04-25 и ИКБО-70-25. Запрос недели с 07 по 13.12 с фильтром по
+                    ИКБО-70-25 возвращает это занятие один раз, с обеими группами.
+                  value:
+                    publication:
+                      id: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                      number: 1
+                      generated_at: '2026-12-07T18:30:00+03:00'
+                      period:
+                        date_from: '2026-12-08'
+                        date_to: '2026-12-10'
+                    filters:
+                      groups:
+                        - id: 6ba7b816-9dad-11d1-80b4-00c04fd430c8
+                          name: ИКБО-70-25
+                        - id: 6ba7b815-9dad-11d1-80b4-00c04fd430c8
+                          name: ЭФБО-04-25
+                      teachers:
+                        - id: 6ba7b813-9dad-11d1-80b4-00c04fd430c8
+                          name: Иванов И.И.
+                        - id: 6ba7b817-9dad-11d1-80b4-00c04fd430c8
+                          name: Петров П.П.
+                      auditoriums:
+                        - id: 6ba7b818-9dad-11d1-80b4-00c04fd430c8
+                          name: A-13
+                        - id: 6ba7b814-9dad-11d1-80b4-00c04fd430c8
+                          name: A-223
+                    lessons:
+                      - id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                        date: '2026-12-08'
+                        time_start: '09:00'
+                        time_end: '10:30'
+                        subject:
+                          id: 6ba7b812-9dad-11d1-80b4-00c04fd430c8
+                          name: Математический анализ
+                        teacher:
+                          id: 6ba7b813-9dad-11d1-80b4-00c04fd430c8
+                          name: Иванов И.И.
+                        audience:
+                          id: 6ba7b814-9dad-11d1-80b4-00c04fd430c8
+                          name: A-223
+                        groups:
+                          - id: 6ba7b815-9dad-11d1-80b4-00c04fd430c8
+                            name: ЭФБО-04-25
+                          - id: 6ba7b816-9dad-11d1-80b4-00c04fd430c8
+                            name: ИКБО-70-25
+                notPublished:
+                  summary: Первой публикации ещё нет
+                  value:
+                    publication: null
+                    filters:
+                      groups: []
+                      teachers: []
+                      auditoriums: []
+                    lessons: []
+                emptySelection:
+                  summary: Публикация есть. Под период и фильтры занятий нет
+                  value:
+                    publication:
+                      id: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                      number: 1
+                      generated_at: '2026-12-07T18:30:00+03:00'
+                      period:
+                        date_from: '2026-12-08'
+                        date_to: '2026-12-10'
+                    filters:
+                      groups:
+                        - id: 6ba7b816-9dad-11d1-80b4-00c04fd430c8
+                          name: ИКБО-70-25
+                        - id: 6ba7b815-9dad-11d1-80b4-00c04fd430c8
+                          name: ЭФБО-04-25
+                      teachers:
+                        - id: 6ba7b813-9dad-11d1-80b4-00c04fd430c8
+                          name: Иванов И.И.
+                        - id: 6ba7b817-9dad-11d1-80b4-00c04fd430c8
+                          name: Петров П.П.
+                      auditoriums:
+                        - id: 6ba7b818-9dad-11d1-80b4-00c04fd430c8
+                          name: A-13
+                        - id: 6ba7b814-9dad-11d1-80b4-00c04fd430c8
+                          name: A-223
+                    lessons: []
+        '400':
+          description: Запрос не удалось разобрать. Синтаксическая ошибка.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:schedule-conflicts:bad-request
+                title: Некорректный запрос
+                status: 400
+                detail: Строка запроса не может быть разобрана.
+                code: bad_request
+        '422':
+          description: >
+            Запрос разобран, но параметры невалидны. Например, обратный
+            диапазон дат, неверный формат даты или ID.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:schedule-conflicts:invalid-date-range
+                title: Некорректный диапазон дат
+                status: 422
+                detail: date_from должен быть не позже date_to.
+                code: invalid_date_range
+        '500':
+          description: >
+            Непредвиденная внутренняя ошибка. Для сайта это техническая
+            ошибка. Запрос можно повторить.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:schedule-conflicts:internal-error
+                title: Внутренняя ошибка сервера
+                status: 500
+                detail: Не удалось прочитать опубликованное расписание.
+                code: internal_error
+
+  # ---------------------------------------------------------------------------
+  # Служебный приём публикации от 1С
+  # ---------------------------------------------------------------------------
+  /api/internal/publications:
+    post:
+      tags: [Приём публикаций (служебный API)]
+      summary: Принять полный снимок публикации от 1С
+      operationId: submitPublication
+      description: |
+        Принимает полный неизменный снимок публикации. Снимок готовит 1С
+        после одобрения расписания. Одобренная публикация заменяет предыдущую
+        целиком. Частичные публикации не принимаются.
+
+        Доступ и формат:
+        - Требуется статический служебный токен в заголовке
+          Authorization: Bearer. Это не OAuth-процесс. Выдачи и обновления
+          токена нет.
+        - Секрет хранится вне репозитория и не передаётся браузеру.
+        - Имя пути /internal/ служит для организации адресов, а не для
+          контроля доступа. Проверку выполняет только служебный ключ.
+        - Версия формата снимка передаётся в обязательном поле
+          schema_version в теле. Поддерживается версия 1.
+
+        Идемпотентность прикладного уровня. Сам метод POST её не даёт.
+        Проверки выполняются в порядке: сначала идентичность публикации,
+        затем её номер.
+        - Повтор с тем же publication.id, тем же number и семантически тем же
+          содержимым успешен и не применяется заново. Результат duplicate.
+          Это верно и тогда, когда текущая публикация новее: ранее принятая
+          публикация считается доставленной, а сайт остаётся на текущей
+          версии. Порядок ключей JSON и форматирование при сравнении не
+          учитываются.
+        - Тот же publication.id с другим содержимым или номером отклоняется.
+          Ответ 409 с кодом publication_id_reused.
+        - Новый publication.id с номером меньше номера текущей публикации
+          отклоняется. Ответ 409 с кодом stale_publication. Такая публикация
+          ещё не принималась и не должна примениться задним числом.
+        - Новый publication.id с номером, равным номеру текущей публикации,
+          отклоняется. Ответ 409 с кодом publication_number_reused. Номер
+          уникален для публикации, поэтому другое расписание с тем же
+          номером считается нарушением протокола.
+        - Пропуски номеров допустимы: принимается любая версия новее текущей.
+        - Успех с результатом accepted возвращается только после полного
+          сохранения. С этого момента новая версия видна публичному API.
+
+        Поведение 1С по ответам:
+        - 200 с accepted или duplicate: доставка засчитана.
+        - 500, 503 или сетевой сбой: повтор той же отправки может помочь.
+          Согласование не отменяется. Новое согласование для повтора не нужно.
+        - 400, 401, 409 или 422: повтор той же отправки не поможет.
+          1С фиксирует ошибку доставки и показывает её текст.
+      security:
+        - serviceBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublicationSnapshot'
+            example:
+              schema_version: 1
+              publication:
+                id: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                number: 1
+                generated_at: '2026-12-07T18:30:00+03:00'
+                period:
+                  date_from: '2026-12-08'
+                  date_to: '2026-12-10'
+              lessons:
+                - id: 6ba7b811-9dad-11d1-80b4-00c04fd430c8
+                  date: '2026-12-08'
+                  time_start: '09:00'
+                  time_end: '10:30'
+                  subject_id: 6ba7b812-9dad-11d1-80b4-00c04fd430c8
+                  teacher_id: 6ba7b813-9dad-11d1-80b4-00c04fd430c8
+                  audience_id: 6ba7b814-9dad-11d1-80b4-00c04fd430c8
+                  group_ids:
+                    - 6ba7b815-9dad-11d1-80b4-00c04fd430c8
+                    - 6ba7b816-9dad-11d1-80b4-00c04fd430c8
+                - id: 6ba7b819-9dad-11d1-80b4-00c04fd430c8
+                  date: '2026-12-10'
+                  time_start: '11:00'
+                  time_end: '12:30'
+                  subject_id: 6ba7b81a-9dad-11d1-80b4-00c04fd430c8
+                  teacher_id: 6ba7b817-9dad-11d1-80b4-00c04fd430c8
+                  audience_id: 6ba7b818-9dad-11d1-80b4-00c04fd430c8
+                  group_ids:
+                    - 6ba7b815-9dad-11d1-80b4-00c04fd430c8
+              directories:
+                subjects:
+                  - id: 6ba7b812-9dad-11d1-80b4-00c04fd430c8
+                    name: Математический анализ
+                  - id: 6ba7b81a-9dad-11d1-80b4-00c04fd430c8
+                    name: Физика
+                teachers:
+                  - id: 6ba7b813-9dad-11d1-80b4-00c04fd430c8
+                    name: Иванов И.И.
+                  - id: 6ba7b817-9dad-11d1-80b4-00c04fd430c8
+                    name: Петров П.П.
+                auditoriums:
+                  - id: 6ba7b814-9dad-11d1-80b4-00c04fd430c8
+                    name: A-223
+                  - id: 6ba7b818-9dad-11d1-80b4-00c04fd430c8
+                    name: A-13
+                groups:
+                  - id: 6ba7b815-9dad-11d1-80b4-00c04fd430c8
+                    name: ЭФБО-04-25
+                  - id: 6ba7b816-9dad-11d1-80b4-00c04fd430c8
+                    name: ИКБО-70-25
+      responses:
+        '200':
+          description: >
+            Публикация полностью сохранена (accepted) либо эта же публикация
+            уже была принята ранее и повторно не применяется (duplicate).
+            При duplicate текущая версия сайта не меняется. Оба варианта
+            для 1С означают успешную доставку.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmitResult'
+              examples:
+                accepted:
+                  summary: Новая публикация сохранена
+                  value:
+                    result: accepted
+                    publication_id: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                    number: 1
+                duplicate:
+                  summary: Та же публикация уже принята. Повтор не применён
+                  value:
+                    result: duplicate
+                    publication_id: 6ba7b810-9dad-11d1-80b4-00c04fd430c8
+                    number: 1
+        '400':
+          description: Тело запроса не является разбираемым JSON.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:schedule-conflicts:malformed-json
+                title: Некорректный JSON
+                status: 400
+                detail: Тело запроса не может быть разобрано как JSON.
+                code: malformed_json
+        '401':
+          description: >
+            Служебный ключ отсутствует или неверен. Ответ содержит заголовок
+            WWW-Authenticate. Повтор с тем же ключом не поможет.
+          headers:
+            WWW-Authenticate:
+              description: Схема аутентификации Bearer по RFC 9110 и RFC 6750.
+              schema:
+                type: string
+              example: Bearer realm="publications"
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:schedule-conflicts:invalid-service-key
+                title: Служебный ключ не предъявлен или неверен
+                status: 401
+                detail: 'Требуется действующий служебный токен в Authorization: Bearer.'
+                code: invalid_service_key
+        '409':
+          description: >
+            Конфликт с текущим состоянием публикаций. Устаревшая версия,
+            повторное использование ID с другим содержимым либо повторное
+            использование номера другим расписанием. Текущая опубликованная
+            копия не меняется. Повтор не поможет.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                stale:
+                  summary: Номер публикации меньше текущего
+                  value:
+                    type: urn:schedule-conflicts:stale-publication
+                    title: Устаревшая версия публикации
+                    status: 409
+                    detail: 'Публикация №1 устарела. Текущая версия №2.'
+                    code: stale_publication
+                idReused:
+                  summary: Тот же ID, но другое содержимое или номер
+                  value:
+                    type: urn:schedule-conflicts:publication-id-reused
+                    title: Идентификатор публикации уже занят другим содержимым
+                    status: 409
+                    detail: >
+                      Публикация с этим ID уже принята с другим содержимым.
+                      Снимок публикации неизменен.
+                    code: publication_id_reused
+                numberReused:
+                  summary: Другой ID с номером текущей публикации
+                  value:
+                    type: urn:schedule-conflicts:publication-number-reused
+                    title: Номер публикации уже занят другим расписанием
+                    status: 409
+                    detail: >
+                      Номер 2 уже назначен другой публикации. Текущая версия
+                      остаётся на сайте.
+                    code: publication_number_reused
+        '422':
+          description: >
+            JSON разобран, но снимок невалиден. Причины: неподдерживаемая
+            версия формата, нарушение схемы или правил целостности. Правила
+            целостности: ссылки занятия существуют в справочниках, ID
+            уникальны внутри списка занятий и внутри каждого справочника,
+            у занятия есть хотя бы одна группа без повторов, начало раньше
+            окончания, период совпадает с границами дат занятий, набор
+            занятий непуст. Текущая публикация не меняется.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                validation:
+                  summary: Нарушение схемы или целостности
+                  value:
+                    type: urn:schedule-conflicts:validation-failed
+                    title: Снимок не прошёл проверку
+                    status: 422
+                    detail: >
+                      Занятие 6ba7b811-9dad-11d1-80b4-00c04fd430c8:
+                      преподаватель отсутствует в справочнике teachers.
+                    code: validation_failed
+                schemaVersion:
+                  summary: Неподдерживаемая версия формата
+                  value:
+                    type: urn:schedule-conflicts:unsupported-schema-version
+                    title: Неподдерживаемая версия формата снимка
+                    status: 422
+                    detail: Поддерживается только schema_version 1.
+                    code: unsupported_schema_version
+                duplicateId:
+                  summary: Дубль ID в справочнике
+                  value:
+                    type: urn:schedule-conflicts:validation-failed
+                    title: Снимок не прошёл проверку
+                    status: 422
+                    detail: >
+                      Справочник teachers содержит две записи с ID
+                      6ba7b813-9dad-11d1-80b4-00c04fd430c8. Ссылка занятия
+                      на преподавателя неоднозначна.
+                    code: validation_failed
+        '500':
+          description: >
+            Непредвиденная внутренняя ошибка. Сохранение не выполнено.
+            Прежняя публикация остаётся доступной. Повтор может помочь.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:schedule-conflicts:internal-error
+                title: Внутренняя ошибка сервера
+                status: 500
+                detail: Не удалось сохранить публикацию.
+                code: internal_error
+        '503':
+          description: >
+            Хранилище временно недоступно. Сохранение не выполнено. Прежняя
+            публикация остаётся доступной. Повтор той же отправки позже может
+            помочь.
+          headers:
+            Retry-After:
+              description: Рекомендуемая задержка перед повтором, в секундах.
+              required: false
+              schema:
+                type: integer
+              example: 30
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:schedule-conflicts:storage-unavailable
+                title: Хранилище временно недоступно
+                status: 503
+                detail: PostgreSQL недоступен. Повторите отправку позже.
+                code: storage_unavailable
+
+components:
+  securitySchemes:
+    serviceBearer:
+      type: http
+      scheme: bearer
+      description: >
+        Один статический служебный токен для отправителя 1С. Это не OAuth.
+        Получение и обновление токена контрактом не предусмотрены. Секрет
+        хранится вне репозитория, передаётся только по HTTPS и не доступен
+        браузеру.
+
+  schemas:
+    # -------------------------------------------------------------------------
+    # Общие элементы обоих направлений
+    # -------------------------------------------------------------------------
+    Period:
+      type: object
+      description: >
+        Границы периода публикации включительно. Вычисляются в 1С как даты
+        самого раннего и самого позднего занятия снимка. Отдельно не
+        назначаются. Пустая публикация запрещена, поэтому границы всегда
+        определены.
+      required: [date_from, date_to]
+      properties:
+        date_from:
+          type: string
+          format: date
+        date_to:
+          type: string
+          format: date
+
+    PublicationMeta:
+      type: object
+      description: Метаданные публикации. Одинаковы в снимке и публичном ответе.
+      required: [id, number, generated_at, period]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: >
+            Постоянный идентификатор публикации. Создаётся в 1С и не меняется
+            при повторных отправках.
+        number:
+          type: integer
+          minimum: 1
+          description: Возрастающий номер публикации. Назначается в 1С.
+        generated_at:
+          type: string
+          format: date-time
+          description: >
+            Момент формирования снимка в формате RFC 3339 с часовым поясом.
+            В отличие от времени занятий это точный момент события, а не
+            настенное время.
+        period:
+          $ref: '#/components/schemas/Period'
+
+    ReferenceItem:
+      type: object
+      description: Справочная запись. ID и название.
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+
+    Problem:
+      type: object
+      description: >
+        Ошибка в формате RFC 9457 (application/problem+json) с расширением
+        code. Единый формат для публичного и служебного направлений.
+        Машинная логика потребителя строится по code и HTTP-статусу.
+        Поле detail содержит человекочитаемое пояснение конкретного случая.
+      required: [type, title, status, code]
+      properties:
+        type:
+          type: string
+          description: >
+            Стабильный идентификатор типа проблемы в виде
+            urn:schedule-conflicts:<имя-типа>.
+        title:
+          type: string
+          description: >
+            Короткое название типа проблемы. Одинаковое для всех случаев
+            этого типа.
+        status:
+          type: integer
+          description: HTTP-статус ответа. Обязан совпадать с фактическим.
+        detail:
+          type: string
+          description: Человекочитаемое пояснение конкретного случая.
+        code:
+          type: string
+          description: >
+            Машинный код ошибки, расширение RFC 9457. Код стабилен.
+            Перефразирование detail его не меняет.
+
+    # -------------------------------------------------------------------------
+    # Публичное чтение
+    # -------------------------------------------------------------------------
+    FilterOptions:
+      type: object
+      description: >
+        Значения фильтров по всей публикации. Собираются из справочников
+        снимка и не зависят от выбранного периода и фильтров. Списки
+        отсортированы по name. При отсутствии публикации массивы пусты.
+      required: [groups, teachers, auditoriums]
+      properties:
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReferenceItem'
+        teachers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReferenceItem'
+        auditoriums:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReferenceItem'
+
+    Lesson:
+      type: object
+      description: >
+        Занятие в публичной проекции. Самодостаточно для отрисовки карточки:
+        имена справочников вложены. Время указывается в локальном настенном
+        времени расписания без часового пояса.
+      required:
+        [id, date, time_start, time_end, subject, teacher, audience, groups]
+      properties:
+        id:
+          type: string
+          format: uuid
+        date:
+          type: string
+          format: date
+        time_start:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          description: Начало занятия. Локальное время расписания в формате HH:MM.
+        time_end:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+          description: >
+            Окончание занятия. Локальное время расписания в формате HH:MM.
+            Позже time_start.
+        subject:
+          $ref: '#/components/schemas/ReferenceItem'
+        teacher:
+          $ref: '#/components/schemas/ReferenceItem'
+        audience:
+          $ref: '#/components/schemas/ReferenceItem'
+        groups:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          description: Все группы занятия. У потока их несколько.
+          items:
+            $ref: '#/components/schemas/ReferenceItem'
+
+    ScheduleResponse:
+      type: object
+      description: >
+        Единый ответ публичного чтения. publication равен null, если первой
+        публикации ещё нет. При заданном publication пустой lessons означает
+        пустую выборку под период и фильтры. Структура ответа одинакова во
+        всех состояниях.
+      required: [publication, filters, lessons]
+      properties:
+        publication:
+          description: >
+            Метаданные текущей публикации. Либо null, если публикаций ещё
+            не было.
+          oneOf:
+            - $ref: '#/components/schemas/PublicationMeta'
+            - type: 'null'
+        filters:
+          $ref: '#/components/schemas/FilterOptions'
+        lessons:
+          type: array
+          description: >
+            Занятия выборки. Отсортированы по date, затем time_start, затем id.
+          items:
+            $ref: '#/components/schemas/Lesson'
+
+    # -------------------------------------------------------------------------
+    # Служебный приём: снимок публикации
+    # -------------------------------------------------------------------------
+    SnapshotLesson:
+      type: object
+      description: >
+        Занятие в снимке. Ссылки по ID на справочные записи. Публичную
+        проекцию с именами бэкенд собирает из снимка самостоятельно.
+      required:
+        [id, date, time_start, time_end, subject_id, teacher_id, audience_id, group_ids]
+      properties:
+        id:
+          type: string
+          format: uuid
+        date:
+          type: string
+          format: date
+        time_start:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+        time_end:
+          type: string
+          pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+        subject_id:
+          type: string
+          format: uuid
+        teacher_id:
+          type: string
+          format: uuid
+        audience_id:
+          type: string
+          format: uuid
+        group_ids:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+
+    SnapshotDirectories:
+      type: object
+      description: >
+        Справочные записи, используемые занятиями снимка. Только ID и
+        названия. ID записей уникальны внутри каждого справочника. Записи,
+        не используемые в занятиях, в снимок не входят. Численность групп и
+        вместимость аудиторий не передаются.
+      required: [subjects, teachers, auditoriums, groups]
+      properties:
+        subjects:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReferenceItem'
+        teachers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReferenceItem'
+        auditoriums:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReferenceItem'
+        groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReferenceItem'
+
+    PublicationSnapshot:
+      type: object
+      description: >
+        Полный неизменный снимок публикации. Правила целостности, которые
+        бэкенд проверяет при приёме: каждая ссылка занятия существует в
+        соответствующем справочнике, ID уникальны внутри списка занятий и
+        внутри каждого справочника, у занятия хотя бы одна группа без
+        повторов, time_start раньше time_end, period совпадает с границами
+        дат занятий, набор занятий непуст. Бизнес-проверки конфликтов
+        остаются в 1С.
+      required: [schema_version, publication, lessons, directories]
+      properties:
+        schema_version:
+          type: integer
+          enum: [1]
+          description: Версия формата снимка. Поддерживается 1.
+        publication:
+          $ref: '#/components/schemas/PublicationMeta'
+        lessons:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/SnapshotLesson'
+        directories:
+          $ref: '#/components/schemas/SnapshotDirectories'
+
+    SubmitResult:
+      type: object
+      description: >
+        Результат успешного приёма. accepted: публикация сохранена впервые.
+        duplicate: эта же публикация уже была принята и повторно не
+        применена, в том числе при более новой текущей версии. Для 1С оба
+        варианта означают успешную доставку.
+      required: [result, publication_id, number]
+      properties:
+        result:
+          type: string
+          enum: [accepted, duplicate]
+        publication_id:
+          type: string
+          format: uuid
+        number:
+          type: integer
+          minimum: 1
