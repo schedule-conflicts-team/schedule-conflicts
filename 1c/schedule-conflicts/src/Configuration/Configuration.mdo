@@ -46,6 +46,7 @@
   <subsystems>Subsystem.Справочники</subsystems>
   <commonModules>CommonModule.АктуальностьПроверокРасписанияСервер</commonModules>
   <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
+  <commonModules>CommonModule.ПодготовкаПубликацииСервер</commonModules>
   <commonModules>CommonModule.ПраваРасписанияСервер</commonModules>
   <commonModules>CommonModule.ПроверкаКонфликтовРасписанияСервер</commonModules>
   <commonModules>CommonModule.ПроверкаДанныхЗанятийСервер</commonModules>
@@ -59,9 +60,11 @@
   <documents>Document.Расписание</documents>
   <enums>Enum.СостоянияРасписания</enums>
   <enums>Enum.СостоянияЗапускаПроверки</enums>
+  <enums>Enum.СостоянияДоставкиПубликации</enums>
   <enums>Enum.ТипыКонфликтов</enums>
   <dataProcessors>DataProcessor.ИмпортСправочников</dataProcessors>
   <informationRegisters>InformationRegister.ИсторияПроверок</informationRegisters>
   <informationRegisters>InformationRegister.КонфликтыПоследнегоЗапуска</informationRegisters>
   <informationRegisters>InformationRegister.УчастникиКонфликтов</informationRegisters>
+  <informationRegisters>InformationRegister.Публикации</informationRegisters>
 </mdclass:Configuration>

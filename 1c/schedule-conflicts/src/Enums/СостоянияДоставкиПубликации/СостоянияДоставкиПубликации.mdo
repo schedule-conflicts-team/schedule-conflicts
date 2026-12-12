@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0d20b1a0-fe8b-40ae-b4dc-fc2a70ad5980">
+  <producedTypes>
+    <refType typeId="cd605d1b-db1f-47d5-b538-e09fa08a6a01" valueTypeId="792775e6-7a98-4043-8735-a97f10779136"/>
+    <listType typeId="104026a9-c4f5-41bd-b2a7-e9f0159b7b33" valueTypeId="9041f4ee-5066-4f59-a93e-da069da6b982"/>
+    <managerType typeId="bb84703b-5ef8-450e-9249-884f15bb0653" valueTypeId="d1933319-aee4-4632-a9f8-e3bc0d49260e"/>
+  </producedTypes>
+  <name>СостоянияДоставкиПубликации</name>
+  <synonym>
+    <key>ru</key>
+    <value>Состояния доставки публикации</value>
+  </synonym>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="20825f53-6726-4772-a7b1-133a3c2da67c">
+    <name>Ожидает</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ожидает</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="1641445e-6b1f-41c8-8a10-4e0221b36808">
+    <name>Ошибка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ошибка</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="b1d7c304-03e5-460b-b984-de1d193f14a0">
+    <name>Доставлено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Доставлено</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>
