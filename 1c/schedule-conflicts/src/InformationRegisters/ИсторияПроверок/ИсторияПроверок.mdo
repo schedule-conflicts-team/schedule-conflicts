@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="751903c6-2b6f-43d3-b0cf-97201524c818">
+  <producedTypes>
+    <recordType typeId="0d26f6dc-1b41-4547-afdc-37ebbb36959d" valueTypeId="d56e7eac-0b82-48af-9264-8fceb461b300"/>
+    <managerType typeId="87dc9081-592b-4123-8f2e-150fc0f14e6b" valueTypeId="8078a424-ec70-40a9-9343-8ec19640c123"/>
+    <selectionType typeId="799dbf77-c1a1-4a8d-9454-9e205217a8c8" valueTypeId="85a8da01-1a23-4d18-9d5f-1c8acd0c5673"/>
+    <listType typeId="87afec5d-7069-4d6e-9efa-554ad675e9fa" valueTypeId="1e97bca1-ab59-45ad-98a9-a0461c263f3f"/>
+    <recordSetType typeId="0d164337-b760-4034-b9b1-246949679a4e" valueTypeId="96c742a6-cb74-4655-a059-51383aeaf066"/>
+    <recordKeyType typeId="8b2e09a9-78be-4619-a262-04d78577c52f" valueTypeId="f50e2ea3-2d29-4c85-979e-3a98f92319c2"/>
+    <recordManagerType typeId="e8420b6d-3fe3-4d48-974e-f99eb6de3c5d" valueTypeId="8e190429-72fa-4edb-83e6-216dde2fa63b"/>
+  </producedTypes>
+  <name>ИсторияПроверок</name>
+  <synonym>
+    <key>ru</key>
+    <value>История проверок</value>
+  </synonym>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <dimensions uuid="591001e3-da58-421c-857d-3c398c82021a">
+    <name>Расписание</name>
+    <synonym>
+      <key>ru</key>
+      <value>Документ расписания</value>
+    </synonym>
+    <type>
+      <types>DocumentRef.Расписание</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="dec17926-fdac-4020-8309-0eae45529060">
+    <name>IDЗапуска</name>
+    <synonym>
+      <key>ru</key>
+      <value>ID запуска</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <resources uuid="19c9d31b-ad56-426d-8c54-7a6982e6fb0f">
+    <name>СостояниеЗапуска</name>
+    <synonym>
+      <key>ru</key>
+      <value>Состояние запуска</value>
+    </synonym>
+    <type>
+      <types>EnumRef.СостоянияЗапускаПроверки</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="cadc4d79-33e3-4362-8eed-40a759c4a53f">
+    <name>НомерСеанса</name>
+    <synonym>
+      <key>ru</key>
+      <value>Номер сеанса</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="5d549d77-f750-4f8c-9d51-314410059b27">
+    <name>НачалоСеанса</name>
+    <synonym>
+      <key>ru</key>
+      <value>Начало сеанса</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="76392729-473b-4993-9231-0dfa5083d8ec">
+    <name>Инициатор</name>
+    <synonym>
+      <key>ru</key>
+      <value>Инициатор</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="b9d0bdd1-af0c-426c-8ab2-c598e76d0704">
+    <name>ВремяСтарта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Время старта</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="252fb9ae-8809-4615-bb29-7ecfdafc747a">
+    <name>ВремяФиниша</name>
+    <synonym>
+      <key>ru</key>
+      <value>Время финиша</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="8df25b02-344a-46a5-9973-1e6b5e5f136b">
+    <name>ДлительностьМс</name>
+    <synonym>
+      <key>ru</key>
+      <value>Длительность, мс</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="8a5cbfbc-1bb2-408d-9eaf-b28882caceb5">
+    <name>КоличествоЗанятий</name>
+    <synonym>
+      <key>ru</key>
+      <value>Количество занятий</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="25163e65-396e-4c12-a04e-a21dff300743">
+    <name>КонфликтовВсего</name>
+    <synonym>
+      <key>ru</key>
+      <value>Конфликтов всего</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="1def6e3a-d69e-48b6-9541-62d6768dd661">
+    <name>КонфликтовПересечениеАудитории</name>
+    <synonym>
+      <key>ru</key>
+      <value>Пересечения аудиторий</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="5a018e72-2126-49f5-9e54-aa4d9f5c8e03">
+    <name>КонфликтовПересечениеПреподавателя</name>
+    <synonym>
+      <key>ru</key>
+      <value>Пересечения преподавателей</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="f4df907b-ee0a-4e72-8d29-a2fa9d184d61">
+    <name>КонфликтовПересечениеГруппы</name>
+    <synonym>
+      <key>ru</key>
+      <value>Пересечения групп</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="207a9056-39fa-452e-9827-8df7a86b830e">
+    <name>КонфликтовПревышениеВместимости</name>
+    <synonym>
+      <key>ru</key>
+      <value>Превышения вместимости</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="817111e3-e889-4bbf-9ee1-18b463d5ba2f">
+    <name>Актуально</name>
+    <synonym>
+      <key>ru</key>
+      <value>Актуально</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="0f118765-9780-4c38-afca-42feaceda238">
+    <name>ПоследнийУспешный</name>
+    <synonym>
+      <key>ru</key>
+      <value>Последний успешный</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+</mdclass:InformationRegister>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="09758a79-c0bf-4e3b-be74-b2b44da92fbc">
+  <producedTypes>
+    <refType typeId="97c0b569-f876-4e77-bd35-370c8d77bf10" valueTypeId="00de868d-e4b8-45ec-b7b7-e96bc4219dc8"/>
+    <listType typeId="a644bee8-7b11-44a2-8f74-e6720aea394f" valueTypeId="66217ea6-f6ea-481b-90f3-ffda8b90b7dd"/>
+    <managerType typeId="93f86eaf-f032-445b-a486-5f8722c3766c" valueTypeId="9cf8bc1a-1c4f-4487-bdfb-76327dc39e2e"/>
+  </producedTypes>
+  <name>СостоянияЗапускаПроверки</name>
+  <synonym>
+    <key>ru</key>
+    <value>Состояния запуска проверки</value>
+  </synonym>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="f0779fa5-3f65-4bd3-811e-dd18c17c9767">
+    <name>Выполняется</name>
+    <synonym>
+      <key>ru</key>
+      <value>Выполняется</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="bb4216aa-3fe0-474c-ab89-73c89d7f7993">
+    <name>Завершен</name>
+    <synonym>
+      <key>ru</key>
+      <value>Завершён</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="8419938f-cfc4-42c6-a22b-5ff1906c254a">
+    <name>Ошибка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ошибка</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>
