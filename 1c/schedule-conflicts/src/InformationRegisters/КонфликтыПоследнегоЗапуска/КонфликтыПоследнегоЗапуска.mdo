@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="90832887-56e0-4afd-8ee6-0c337f515a5a">
+  <producedTypes>
+    <recordType typeId="a21c0ca5-99e7-4b28-91a3-a0136469a5c7" valueTypeId="46326fd0-4202-478f-a53c-0abfef6e49a6"/>
+    <managerType typeId="2cc269d5-e089-4aed-bc22-b432927a9244" valueTypeId="8cf1ceef-d031-4cd4-af34-80f84ad526b1"/>
+    <selectionType typeId="1953aba5-faf8-4bea-a739-064e86e8bc26" valueTypeId="a9c85861-2831-4d61-9eee-830f3129e953"/>
+    <listType typeId="e0c81bb3-bcda-4fda-b6af-e0651c5023b0" valueTypeId="0bee9081-699f-4c7b-9f3b-599266740b35"/>
+    <recordSetType typeId="da1745a2-46bd-4842-ba5d-dcf8a4c67dfc" valueTypeId="b0c6a28d-8f47-4d45-bf39-727f72f1f8e1"/>
+    <recordKeyType typeId="46e7fd7a-e12f-4e1b-b60f-e25a4fce66d9" valueTypeId="a59ec47a-1f7e-45dd-8925-63bc9840bf2f"/>
+    <recordManagerType typeId="dd62569f-127c-4d2f-8d5f-3ce2cc3f5bff" valueTypeId="404ffdd3-047a-4b85-a384-ebc51d044961"/>
+  </producedTypes>
+  <name>КонфликтыПоследнегоЗапуска</name>
+  <synonym>
+    <key>ru</key>
+    <value>Конфликты последнего запуска</value>
+  </synonym>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <dimensions uuid="18036251-dba8-48e8-bac0-319f0784b82f">
+    <name>Расписание</name>
+    <synonym>
+      <key>ru</key>
+      <value>Документ расписания</value>
+    </synonym>
+    <type>
+      <types>DocumentRef.Расписание</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <dimensions uuid="4faf4df2-d60e-44ba-a85d-0b65fbbc93df">
+    <name>IDКонфликта</name>
+    <synonym>
+      <key>ru</key>
+      <value>ID конфликта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <resources uuid="9bdd06d9-6404-4189-8ce4-6a63bedeb2c3">
+    <name>IDЗапуска</name>
+    <synonym>
+      <key>ru</key>
+      <value>ID запуска</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="7b11fac7-cca9-41ab-9c0a-1a0e41905e0e">
+    <name>Тип</name>
+    <synonym>
+      <key>ru</key>
+      <value>Тип</value>
+    </synonym>
+    <type>
+      <types>EnumRef.ТипыКонфликтов</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="58c606b5-86d3-45b8-ad90-e6d48fbfaab9">
+    <name>Аудитория</name>
+    <synonym>
+      <key>ru</key>
+      <value>Аудитория</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Аудитории</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="88c4a3a7-440b-4c6a-8c5a-c9673878369d">
+    <name>Преподаватель</name>
+    <synonym>
+      <key>ru</key>
+      <value>Преподаватель</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Преподаватели</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="6b53fb3e-9641-4619-877e-dcdd52278199">
+    <name>Группа</name>
+    <synonym>
+      <key>ru</key>
+      <value>Группа</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.Группы</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="a1fcd3a9-4c45-4fc4-a5b0-24a18c96428e">
+    <name>Дата</name>
+    <synonym>
+      <key>ru</key>
+      <value>Дата</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>Date</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="39dda9a2-10c3-4d7d-ad5e-549353598e03">
+    <name>Начало</name>
+    <synonym>
+      <key>ru</key>
+      <value>Начало</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>Time</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="823ae07e-8a5d-4113-b021-10e751b585eb">
+    <name>Окончание</name>
+    <synonym>
+      <key>ru</key>
+      <value>Окончание</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>Time</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="3aba20c8-3d44-44b8-bd1c-12841ce6e00d">
+    <name>МестТребуется</name>
+    <synonym>
+      <key>ru</key>
+      <value>Мест требуется</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="7e015c7e-1a98-401d-9a88-e1636fb25090">
+    <name>МестВместимость</name>
+    <synonym>
+      <key>ru</key>
+      <value>Вместимость</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+</mdclass:InformationRegister>
