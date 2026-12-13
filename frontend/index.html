@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Учебное расписание занятий на неделю или день.">
+    <meta name="description" content="Учебное расписание с фильтрами по группе, преподавателю и аудитории.">
     <title>Расписание занятий</title>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="js/schedule.js"></script>
@@ -29,12 +29,26 @@
                 <p id="parity-week"></p>
             </div>
 
+            <div class="buttons week-navigation">
+                <button class="arrow-button" id="button-prev-week" type="button" title="Предыдущая неделя">‹</button>
+                <button class="arrow-button" id="button-next-week" type="button" title="Следующая неделя">›</button>
+                <button id="button-cur-week" type="button">Текущая неделя</button>
+            </div>
+
+            <div class="buttons day-navigation">
+                <button class="arrow-button" id="button-prev-day" type="button" title="Предыдущий день">‹</button>
+                <input id="schedule-date-input" type="date" title="Выбрать дату">
+                <button class="arrow-button" id="button-next-day" type="button" title="Следующий день">›</button>
+            </div>
         </div>
 
         <div class="timetable">
-            <div class="schedule-tools">
+            <div class="schedule-tools" id="schedule-tools">
+                <button id="schedule-filter" type="button" disabled>Все занятия ▾</button>
                 <span id="lesson-count"></span>
             </div>
+
+            <div class="schedule-days" id="schedule-days"></div>
 
             <div class="schedule-calendar" id="schedule-calendar" hidden></div>
 
@@ -44,6 +58,33 @@
             </div>
         </div>
     </main>
+
+    <dialog class="filter-dialog" id="filter-dialog">
+        <div class="filter-heading">
+            <h2>Фильтр расписания</h2>
+            <form method="dialog">
+                <button type="submit">Закрыть</button>
+            </form>
+        </div>
+
+        <label class="filter-search">
+            Поиск по списку
+            <input id="filter-search" type="search" placeholder="Группа, преподаватель или аудитория">
+        </label>
+
+        <fieldset class="filter-group" id="filter-groups">
+            <legend>Группы</legend>
+        </fieldset>
+        <fieldset class="filter-group" id="filter-teachers">
+            <legend>Преподаватели</legend>
+        </fieldset>
+        <fieldset class="filter-group" id="filter-auditoriums">
+            <legend>Аудитории</legend>
+        </fieldset>
+
+        <p id="filter-empty" hidden>Ничего не найдено</p>
+        <button id="filter-reset" type="button" hidden>Сбросить фильтры</button>
+    </dialog>
 
     <template id="lesson-template">
         <article class="lesson">
@@ -55,6 +96,13 @@
             <p class="lesson-groups"></p>
             <p class="lesson-stream" hidden>Поток</p>
         </article>
+    </template>
+
+    <template id="filter-option-template">
+        <label class="filter-option">
+            <input type="radio">
+            <span></span>
+        </label>
     </template>
 </body>
 </html>

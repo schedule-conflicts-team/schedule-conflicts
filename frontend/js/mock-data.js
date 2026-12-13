@@ -58,6 +58,10 @@ const examples = [
     example(5, secondSlot, subjects.algebra, teachers.orlova, auditoriums.room204, [groups.pi21]),
 ];
 
+function sortReferences(entries) {
+    return Object.values(entries).sort((left, right) => left.name.localeCompare(right.name, "ru"));
+}
+
 function makeDemoPublication() {
     const monday = weekStart(today());
     const weeks = [examples.slice(1), examples, examples.slice(0, -1)];
@@ -77,13 +81,24 @@ function makeDemoPublication() {
                 date_to: lessons.at(-1).date,
             },
         },
+        filters: {
+            groups: sortReferences(groups),
+            teachers: sortReferences(teachers),
+            auditoriums: sortReferences(auditoriums),
+        },
         lessons,
     };
 }
 
 const demo = makeDemoPublication();
 
-export function readDemoSchedule({ date_from, date_to }) {
-    const lessons = demo.lessons.filter(({ date }) => date >= date_from && date <= date_to);
+export function readDemoSchedule({ date_from, date_to, group_id, teacher_id, audience_id }) {
+    const lessons = demo.lessons.filter((lesson) => (
+        lesson.date >= date_from && lesson.date <= date_to &&
+        (!group_id || lesson.groups.some((group) => group.id === group_id)) &&
+        (!teacher_id || lesson.teacher.id === teacher_id) &&
+        (!audience_id || lesson.audience.id === audience_id)
+    ));
+
     return { ...demo, lessons };
 }

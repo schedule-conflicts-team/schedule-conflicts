@@ -1,13 +1,27 @@
-import { dateKey, isoWeekNumber, scheduleTimeZone, today, weekDates } from "./dates.js";
+import { addDays, dateKey, isoWeekNumber, scheduleTimeZone, today, weekDates } from "./dates.js";
 import { readDemoSchedule } from "./mock-data.js";
 
 const byId = (id) => document.getElementById(id);
 const desktopLayout = window.matchMedia("(min-width: 1025px)");
+const dateInput = byId("schedule-date-input");
+const dayStrip = byId("schedule-days");
 const calendar = byId("schedule-calendar");
 const publicationDate = byId("publication-date");
 const lessonCount = byId("lesson-count");
 const lessonTemplate = byId("lesson-template");
 const statusPanel = byId("schedule-state");
+const filterButton = byId("schedule-filter");
+const filterDialog = byId("filter-dialog");
+const filterSearch = byId("filter-search");
+const filterReset = byId("filter-reset");
+const filterTemplate = byId("filter-option-template");
+
+const filterFields = [
+    { parameter: "group_id", key: "groups", fieldset: byId("filter-groups"), any: "Все группы" },
+    { parameter: "teacher_id", key: "teachers", fieldset: byId("filter-teachers"), any: "Все преподаватели" },
+    { parameter: "audience_id", key: "auditoriums", fieldset: byId("filter-auditoriums"), any: "Все аудитории" },
+];
+
 const calendarDateFormat = new Intl.DateTimeFormat("ru-RU", {
     day: "numeric", month: "long", timeZone: "UTC",
 });
@@ -21,7 +35,9 @@ const publicationDateFormat = new Intl.DateTimeFormat("ru-RU", {
 const pluralRules = new Intl.PluralRules("ru-RU");
 const lessonForms = { one: "занятие", few: "занятия", many: "занятий", other: "занятий" };
 
-const selectedDate = today();
+let selectedDate = today();
+let selectedFilters = {};
+let filterOptions = null;
 
 function element(tag, className = "", text = "") {
     const node = document.createElement(tag);
@@ -36,11 +52,30 @@ function weekdayName(date) {
 }
 
 function renderDates(week) {
+    const selected = dateKey(selectedDate);
     byId("current-week").textContent = weekRangeFormat.formatRange(week[0], week[6]);
     byId("current-day").textContent = calendarDateFormat.format(selectedDate);
     byId("parity-week").textContent = isoWeekNumber(selectedDate) % 2 === 0
         ? "Чётная неделя"
         : "Нечётная неделя";
+    dateInput.value = selected;
+
+    if (dayStrip.firstElementChild?.dataset.date !== dateKey(week[0])) {
+        const buttons = week.map((date) => {
+            const name = weekdayName(date);
+            const button = element("button", "day-button");
+            button.type = "button";
+            button.dataset.date = dateKey(date);
+            button.title = `${name}, ${calendarDateFormat.format(date)}`;
+            button.append(element("span", "", name.slice(0, 2)), element("strong", "", date.getUTCDate()));
+            return button;
+        });
+        dayStrip.replaceChildren(...buttons);
+    }
+
+    for (const button of dayStrip.children) {
+        button.classList.toggle("is-active", button.dataset.date === selected);
+    }
 }
 
 function renderLesson(lesson) {
@@ -110,14 +145,67 @@ function renderCalendar(week, lessons) {
     calendar.replaceChildren(axis, ...days);
 }
 
+function normalizeSearch(value) {
+    return value.toLocaleLowerCase("ru").replaceAll("ё", "е").replace(/[.\s–—-]+/g, "");
+}
+
+function renderFilterOptions() {
+    const query = normalizeSearch(filterSearch.value);
+    let matches = 0;
+
+    for (const { parameter, key, fieldset, any } of filterFields) {
+        const entries = (filterOptions?.[key] ?? []).filter(({ name }) => normalizeSearch(name).includes(query));
+        matches += entries.length;
+        const allowClear = !query || parameter in selectedFilters;
+        const options = allowClear ? [{ id: "", name: any }, ...entries] : entries;
+
+        const controls = options.map(({ id, name }) => {
+            const label = filterTemplate.content.firstElementChild.cloneNode(true);
+            const input = label.querySelector("input");
+            input.name = parameter;
+            input.value = id;
+            input.checked = (selectedFilters[parameter] ?? "") === id;
+            label.querySelector("span").textContent = name;
+            return label;
+        });
+        fieldset.hidden = controls.length === 0;
+        fieldset.replaceChildren(fieldset.firstElementChild, ...controls);
+    }
+
+    byId("filter-empty").hidden = query.length === 0 || matches > 0;
+}
+
+function renderFilterButton() {
+    const activeCount = Object.keys(selectedFilters).length;
+    const labels = filterFields.flatMap(({ parameter, key }) => {
+        const match = filterOptions?.[key].find(({ id }) => id === selectedFilters[parameter]);
+        return match ? [match.name] : [];
+    });
+    let label = "Все занятия";
+    if (activeCount > 0) {
+        label = labels.length === activeCount ? labels.join(" · ") : `Фильтры (${activeCount})`;
+    }
+    filterButton.textContent = `${label} ▾`;
+    filterButton.disabled = activeCount === 0 && !filterFields.some(({ key }) => filterOptions?.[key].length);
+    filterReset.hidden = activeCount === 0;
+}
+
 function renderEmptySchedule() {
-    byId("schedule-state-title").textContent = "Сегодня занятий нет";
+    byId("schedule-state-title").textContent = "Занятий не найдено";
+    byId("schedule-state-copy").textContent = "Попробуйте выбрать другую дату или изменить фильтры.";
     statusPanel.hidden = false;
     calendar.hidden = true;
     lessonCount.textContent = "";
 }
 
 function renderResponse(data, week, isDesktop) {
+    const optionsChanged = JSON.stringify(filterOptions) !== JSON.stringify(data.filters);
+    filterOptions = data.filters;
+    renderFilterButton();
+    if (optionsChanged && filterDialog.open) {
+        renderFilterOptions();
+    }
+
     const generatedAt = new Date(data.publication.generated_at);
     publicationDate.textContent = `Сформировано ${publicationDateFormat.format(generatedAt)}`;
     publicationDate.hidden = false;
@@ -141,11 +229,71 @@ function loadSchedule() {
     const query = {
         date_from: dateKey(isDesktop ? week[0] : selectedDate),
         date_to: dateKey(isDesktop ? week[6] : selectedDate),
+        ...selectedFilters,
     };
 
     renderDates(week);
     renderResponse(readDemoSchedule(query), week, isDesktop);
 }
+
+function selectDate(date) {
+    if (dateKey(date) !== dateKey(selectedDate)) {
+        selectedDate = date;
+        loadSchedule();
+    }
+}
+
+byId("button-prev-week").addEventListener("click", () => selectDate(addDays(selectedDate, -7)));
+byId("button-next-week").addEventListener("click", () => selectDate(addDays(selectedDate, 7)));
+byId("button-cur-week").addEventListener("click", () => selectDate(today()));
+byId("button-prev-day").addEventListener("click", () => selectDate(addDays(selectedDate, -1)));
+byId("button-next-day").addEventListener("click", () => selectDate(addDays(selectedDate, 1)));
+
+dateInput.addEventListener("change", () => {
+    if (dateInput.validity.valid && dateInput.valueAsDate) {
+        selectDate(dateInput.valueAsDate);
+    } else {
+        dateInput.value = dateKey(selectedDate);
+    }
+});
+
+dayStrip.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-date]");
+    if (button) {
+        selectDate(new Date(`${button.dataset.date}T00:00:00Z`));
+    }
+});
+
+filterButton.addEventListener("click", () => {
+    filterSearch.value = "";
+    renderFilterOptions();
+    filterDialog.showModal();
+    filterSearch.focus();
+});
+
+filterSearch.addEventListener("input", renderFilterOptions);
+filterDialog.addEventListener("change", ({ target }) => {
+    if (target.type !== "radio") {
+        return;
+    }
+
+    if (target.value) {
+        selectedFilters[target.name] = target.value;
+    } else {
+        delete selectedFilters[target.name];
+    }
+    renderFilterButton();
+    loadSchedule();
+});
+
+filterReset.addEventListener("click", () => {
+    selectedFilters = {};
+    filterSearch.value = "";
+    renderFilterOptions();
+    renderFilterButton();
+    filterSearch.focus();
+    loadSchedule();
+});
 
 desktopLayout.addEventListener("change", loadSchedule);
 
