@@ -1,8 +1,10 @@
+import { fetchSchedule } from "./api.js";
 import { addDays, dateKey, isoWeekNumber, scheduleTimeZone, today, weekDates } from "./dates.js";
 import { readDemoSchedule } from "./mock-data.js";
 
 const byId = (id) => document.getElementById(id);
 const desktopLayout = window.matchMedia("(min-width: 1025px)");
+const source = byId("data-source");
 const dateInput = byId("schedule-date-input");
 const dayStrip = byId("schedule-days");
 const calendar = byId("schedule-calendar");
@@ -10,6 +12,7 @@ const publicationDate = byId("publication-date");
 const lessonCount = byId("lesson-count");
 const lessonTemplate = byId("lesson-template");
 const statusPanel = byId("schedule-state");
+const statusAction = byId("schedule-state-action");
 const filterButton = byId("schedule-filter");
 const filterDialog = byId("filter-dialog");
 const filterSearch = byId("filter-search");
@@ -35,9 +38,17 @@ const publicationDateFormat = new Intl.DateTimeFormat("ru-RU", {
 const pluralRules = new Intl.PluralRules("ru-RU");
 const lessonForms = { one: "занятие", few: "занятия", many: "занятий", other: "занятий" };
 
+const statusMessages = {
+    loading: ["Загружаем расписание", ""],
+    unpublished: ["Расписание ещё не опубликовано", "Оно появится здесь после первой публикации."],
+    empty: ["Занятий не найдено", "Попробуйте выбрать другую дату или изменить фильтры."],
+    error: ["Не удалось загрузить расписание", "Попробуйте повторить запрос."],
+};
+
 let selectedDate = today();
 let selectedFilters = {};
 let filterOptions = null;
+let pendingRequest = null;
 
 function element(tag, className = "", text = "") {
     const node = document.createElement(tag);
@@ -190,9 +201,11 @@ function renderFilterButton() {
     filterReset.hidden = activeCount === 0;
 }
 
-function renderEmptySchedule() {
-    byId("schedule-state-title").textContent = "Занятий не найдено";
-    byId("schedule-state-copy").textContent = "Попробуйте выбрать другую дату или изменить фильтры.";
+function renderStatus(status) {
+    const [title, detail] = statusMessages[status];
+    byId("schedule-state-title").textContent = title;
+    byId("schedule-state-copy").textContent = detail;
+    statusAction.hidden = status !== "error";
     statusPanel.hidden = false;
     calendar.hidden = true;
     lessonCount.textContent = "";
@@ -206,12 +219,17 @@ function renderResponse(data, week, isDesktop) {
         renderFilterOptions();
     }
 
+    if (data.publication === null) {
+        renderStatus("unpublished");
+        return;
+    }
+
     const generatedAt = new Date(data.publication.generated_at);
     publicationDate.textContent = `Сформировано ${publicationDateFormat.format(generatedAt)}`;
     publicationDate.hidden = false;
 
     if (data.lessons.length === 0) {
-        renderEmptySchedule();
+        renderStatus("empty");
         return;
     }
 
@@ -223,7 +241,11 @@ function renderResponse(data, week, isDesktop) {
     calendar.hidden = false;
 }
 
-function loadSchedule() {
+async function loadSchedule() {
+    pendingRequest?.abort();
+    const request = new AbortController();
+    pendingRequest = request;
+
     const week = weekDates(selectedDate);
     const isDesktop = desktopLayout.matches;
     const query = {
@@ -233,7 +255,29 @@ function loadSchedule() {
     };
 
     renderDates(week);
-    renderResponse(readDemoSchedule(query), week, isDesktop);
+    publicationDate.hidden = true;
+    renderStatus("loading");
+
+    try {
+        const data = source.value === "server"
+            ? await fetchSchedule(query, request.signal)
+            : readDemoSchedule(query);
+
+        // Старый ответ не должен изменять ни карточки, ни фильтры, ни статус страницы.
+        if (!request.signal.aborted) {
+            renderResponse(data, week, isDesktop);
+        }
+    } catch (error) {
+        if (!request.signal.aborted) {
+            console.error("Не удалось загрузить расписание", error);
+            publicationDate.hidden = true;
+            renderStatus("error");
+        }
+    } finally {
+        if (pendingRequest === request) {
+            pendingRequest = null;
+        }
+    }
 }
 
 function selectDate(date) {
@@ -295,6 +339,14 @@ filterReset.addEventListener("click", () => {
     loadSchedule();
 });
 
+source.addEventListener("change", () => {
+    selectedFilters = {};
+    filterOptions = null;
+    renderFilterButton();
+    loadSchedule();
+});
+
+statusAction.addEventListener("click", loadSchedule);
 desktopLayout.addEventListener("change", loadSchedule);
 
 loadSchedule();

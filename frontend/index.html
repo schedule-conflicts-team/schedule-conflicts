@@ -6,13 +6,17 @@
     <meta name="description" content="Учебное расписание с фильтрами по группе, преподавателю и аудитории.">
     <title>Расписание занятий</title>
     <link rel="stylesheet" href="styles.css">
+    <meta name="schedule-api-base" content="">
     <script type="module" src="js/schedule.js"></script>
 </head>
 <body>
     <header class="site-header">
         <div class="page-wrap header-inner">
             <span class="brand">Учебное расписание</span>
-            <span class="source-label">Демо-данные</span>
+            <select id="data-source">
+                <option value="mock">Демо-данные</option>
+                <option value="server">Реальный сервер</option>
+            </select>
         </div>
     </header>
 
@@ -52,9 +56,10 @@
 
             <div class="schedule-calendar" id="schedule-calendar" hidden></div>
 
-            <div class="schedule-state" id="schedule-state" hidden>
-                <h2 id="schedule-state-title"></h2>
+            <div class="schedule-state" id="schedule-state">
+                <h2 id="schedule-state-title">Загружаем расписание</h2>
                 <p id="schedule-state-copy"></p>
+                <button id="schedule-state-action" type="button" hidden>Повторить</button>
             </div>
         </div>
     </main>
