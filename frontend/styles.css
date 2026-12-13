@@ -208,21 +208,33 @@ main {
 }
 
 .lesson {
+    position: relative;
     display: grid;
     align-content: start;
     gap: 3px;
     min-width: 0;
     padding: 10px 12px;
+    padding-inline-start: 16px;
     overflow-wrap: anywhere;
-    border-inline-start: 3px solid var(--lesson-stripe);
     border-radius: 5px;
     color: var(--muted);
     background: var(--lesson-bg);
     font-size: 14px;
 }
 
+.lesson::before {
+    content: "";
+    position: absolute;
+    inset-block: 8px;
+    inset-inline-start: 4px;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--lesson-stripe);
+    pointer-events: none;
+}
+
 .lesson--seminar {
-    border-inline-start-color: var(--lesson-seminar-stripe);
+    --lesson-stripe: var(--lesson-seminar-stripe);
     background: var(--lesson-seminar-bg);
 }
 
@@ -353,7 +365,8 @@ main {
     }
 
     .lesson {
-        padding: 8px;
+        padding-block: 8px;
+        padding-inline-end: 8px;
         font-size: 12px;
     }
 
