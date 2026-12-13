@@ -39,7 +39,17 @@
     </synonym>
     <languageCode>ru</languageCode>
   </languages>
+  <roles>Role.АдминистраторБазы</roles>
+  <roles>Role.АдминистраторРасписания</roles>
+  <roles>Role.УчебныйОтдел</roles>
+  <subsystems>Subsystem.Расписания</subsystems>
+  <subsystems>Subsystem.Справочники</subsystems>
+  <commonModules>CommonModule.АктуальностьПроверокРасписанияСервер</commonModules>
   <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
+  <commonModules>CommonModule.ПраваРасписанияСервер</commonModules>
+  <commonModules>CommonModule.ПроверкаДанныхЗанятийСервер</commonModules>
+  <commonModules>CommonModule.ПроверкаКонфликтовРасписанияСервер</commonModules>
+  <commonModules>CommonModule.РезультатыПроверкиРасписанияСервер</commonModules>
   <catalogs>Catalog.Аудитории</catalogs>
   <catalogs>Catalog.Группы</catalogs>
   <catalogs>Catalog.Дисциплины</catalogs>
@@ -47,6 +57,11 @@
   <catalogs>Catalog.Преподаватели</catalogs>
   <catalogs>Catalog.СеткаПар</catalogs>
   <documents>Document.Расписание</documents>
+  <enums>Enum.СостоянияЗапускаПроверки</enums>
   <enums>Enum.СостоянияРасписания</enums>
+  <enums>Enum.ТипыКонфликтов</enums>
   <dataProcessors>DataProcessor.ИмпортСправочников</dataProcessors>
+  <informationRegisters>InformationRegister.ИсторияПроверок</informationRegisters>
+  <informationRegisters>InformationRegister.КонфликтыПоследнегоЗапуска</informationRegisters>
+  <informationRegisters>InformationRegister.УчастникиКонфликтов</informationRegisters>
 </mdclass:Configuration>

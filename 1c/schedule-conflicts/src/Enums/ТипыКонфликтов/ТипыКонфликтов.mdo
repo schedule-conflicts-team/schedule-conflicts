@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="ebe6fcad-8b31-43e7-a2d9-f11fa84307f2">
+  <producedTypes>
+    <refType typeId="8ff7c2ae-b8e5-4d8d-8677-085c65d89804" valueTypeId="107835e9-00ec-4c40-9477-f8aab8c40edd"/>
+    <listType typeId="24d45a91-74bc-4a6f-8b67-9f632c4fc932" valueTypeId="b8399859-965f-4029-8680-5570bd15ba68"/>
+    <managerType typeId="4ebb2955-2282-4d97-a000-b918f38af797" valueTypeId="a581b76d-8360-4df5-8bf3-e00aa7b40b1d"/>
+  </producedTypes>
+  <name>ТипыКонфликтов</name>
+  <synonym>
+    <key>ru</key>
+    <value>Типы конфликтов</value>
+  </synonym>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="88947677-58e6-4c8d-820e-6b8a94b4925f">
+    <name>ПересечениеАудитории</name>
+    <synonym>
+      <key>ru</key>
+      <value>Пересечение по аудитории</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="3728ea91-4037-4d10-96ef-3a8786695f24">
+    <name>ПересечениеПреподавателя</name>
+    <synonym>
+      <key>ru</key>
+      <value>Пересечение по преподавателю</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="ddca037f-a188-4ab0-b1d4-5119bd5091cd">
+    <name>ПересечениеГруппы</name>
+    <synonym>
+      <key>ru</key>
+      <value>Пересечение по группе</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="d770d24a-75df-484d-838d-133eaa117662">
+    <name>ПревышениеВместимости</name>
+    <synonym>
+      <key>ru</key>
+      <value>Превышение вместимости</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

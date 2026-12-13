@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c6b85f97-a776-4a36-86c9-1d3e64f050a2">
+  <name>АктуальностьПроверокРасписанияСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>Актуальность проверок расписания</value>
+  </synonym>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

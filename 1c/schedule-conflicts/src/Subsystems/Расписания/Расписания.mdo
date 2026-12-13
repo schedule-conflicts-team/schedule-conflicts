@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="f7deb26a-4a63-4ab9-8593-a4e5258b75b4">
+  <name>Расписания</name>
+  <synonym>
+    <key>ru</key>
+    <value>Расписания</value>
+  </synonym>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <content>Document.Расписание</content>
+</mdclass:Subsystem>
