@@ -93,10 +93,17 @@ button:active {
     font-weight: 700;
 }
 
-.source-label {
+#data-source {
     flex: none;
-    color: #d7e4e9;
+    max-width: 100%;
+    border-color: #698798;
+    color: var(--panel-bg);
+    background: #233e51;
     font-size: 13px;
+}
+
+#data-source:hover {
+    background: #2f4e62;
 }
 
 main {
