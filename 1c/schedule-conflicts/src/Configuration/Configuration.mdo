@@ -40,6 +40,7 @@
     <languageCode>ru</languageCode>
   </languages>
   <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
+  <commonModules>CommonModule.ПроверкаДанныхЗанятийСервер</commonModules>
   <catalogs>Catalog.Аудитории</catalogs>
   <catalogs>Catalog.Группы</catalogs>
   <catalogs>Catalog.Дисциплины</catalogs>
