@@ -139,7 +139,8 @@ main {
     letter-spacing: -.065em;
 }
 
-#current-week {
+#current-week,
+.week-navigation {
     display: none;
 }
 
@@ -153,6 +154,28 @@ main {
     font-weight: 700;
 }
 
+.buttons {
+    gap: 8px;
+}
+
+.day-navigation {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    width: min(100%, 280px);
+}
+
+#schedule-date-input {
+    width: 100%;
+    min-width: 0;
+}
+
+.arrow-button {
+    min-width: 44px;
+    padding-inline: 8px;
+    font-size: 24px;
+    line-height: 1;
+}
+
 .timetable {
     overflow: hidden;
     border: 1px solid var(--line);
@@ -161,16 +184,60 @@ main {
 }
 
 .schedule-tools {
-    justify-content: flex-end;
     align-items: center;
     gap: 8px 16px;
     padding: 8px 12px;
     border-bottom: 1px solid var(--line);
 }
 
+#schedule-filter {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    border-color: var(--accent);
+    background: var(--accent);
+    font-weight: 700;
+    text-align: left;
+}
+
+#schedule-filter:hover {
+    background: #d7ed71;
+}
+
+#schedule-filter:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
 #lesson-count {
     color: var(--muted);
     font-size: 14px;
+}
+
+.schedule-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    border-bottom: 1px solid var(--line);
+}
+
+.day-button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 3px 0;
+    border-color: transparent;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.day-button strong {
+    display: block;
+    font-size: 16px;
+}
+
+.day-button.is-active {
+    color: var(--panel-bg);
+    background: var(--header-bg);
 }
 
 .schedule-axis,
@@ -264,12 +331,98 @@ main {
     text-align: center;
 }
 
-.schedule-state h2 {
+.schedule-state h2,
+.filter-heading h2 {
     font-size: 20px;
 }
 
-.schedule-state p {
+.schedule-state p,
+#filter-empty {
     color: var(--muted);
+}
+
+.filter-dialog {
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: inherit;
+    background: var(--panel-bg);
+}
+
+.filter-dialog::backdrop {
+    background: #172a3490;
+}
+
+.filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.filter-search {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+#filter-search {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.filter-group {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.filter-group legend {
+    margin-bottom: 6px;
+    padding: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filter-option input {
+    flex: none;
+    min-height: 0;
+    margin: 0;
+    accent-color: var(--header-bg);
+}
+
+.filter-option:hover {
+    background: var(--lesson-bg);
+}
+
+.filter-option:has(input:checked) {
+    background: var(--accent);
+}
+
+#filter-empty,
+#filter-reset {
+    margin-top: 12px;
 }
 
 @media (min-width: 1025px) {
@@ -285,7 +438,13 @@ main {
         display: block;
     }
 
-    #current-day {
+    .week-navigation {
+        display: flex;
+    }
+
+    #current-day,
+    .day-navigation,
+    .schedule-days {
         display: none;
     }
 
