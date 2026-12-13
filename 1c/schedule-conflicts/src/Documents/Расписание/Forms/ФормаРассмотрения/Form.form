@@ -32,6 +32,22 @@
       <textEdit>true</textEdit>
     </extInfo>
   </items>
+  <items xsi:type="form:FormField">
+    <name>Доставка</name>
+    <id>13</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible><common>true</common></userVisible>
+    <dataPath xsi:type="form:DataPath"><segments>Доставка</segments></dataPath>
+    <type>InputField</type>
+    <readOnly>true</readOnly>
+    <extInfo xsi:type="form:InputFieldExtInfo">
+      <autoMaxWidth>true</autoMaxWidth>
+      <height>5</height>
+      <wrap>true</wrap>
+      <textEdit>true</textEdit>
+    </extInfo>
+  </items>
   <items xsi:type="form:Table">
     <name>Занятия</name>
     <id>3</id>
@@ -158,6 +174,18 @@
       <autoMaxHeight>true</autoMaxHeight>
       <placementArea>UserCmds</placementArea>
     </items>
+    <items xsi:type="form:Button">
+      <name>ПовторитьОтправку</name>
+      <id>14</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <commandName>Form.Command.ПовторитьОтправку</commandName>
+      <representation>Auto</representation>
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <placementArea>UserCmds</placementArea>
+    </items>
     <horizontalAlign>Left</horizontalAlign>
   </autoCommandBar>
   <handlers>
@@ -261,6 +289,14 @@
       <edit><common>true</common></edit>
     </columns>
   </attributes>
+  <attributes>
+    <name>Доставка</name>
+    <title><key>ru</key><value>Доставка публикации</value></title>
+    <id>13</id>
+    <valueType><types>String</types><stringQualifiers/></valueType>
+    <view><common>true</common></view>
+    <edit><common>true</common></edit>
+  </attributes>
   <formCommands>
     <name>Одобрить</name>
     <title><key>ru</key><value>Одобрить</value></title>
@@ -278,6 +314,16 @@
     <use><common>true</common></use>
     <action xsi:type="form:FormCommandHandlerContainer">
       <handler><name>Вернуть</name></handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ПовторитьОтправку</name>
+    <title><key>ru</key><value>Повторить отправку</value></title>
+    <id>3</id>
+    <use><common>true</common></use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler><name>ПовторитьОтправку</name></handler>
     </action>
     <currentRowUse>Auto</currentRowUse>
   </formCommands>
