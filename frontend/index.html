@@ -3,302 +3,47 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Учебное расписание с фильтрами по группе, преподавателю и аудитории.">
+    <meta name="description" content="Учебное расписание занятий на неделю или день.">
     <title>Расписание занятий</title>
     <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/schedule.js"></script>
 </head>
 <body>
     <header class="site-header">
         <div class="page-wrap header-inner">
             <span class="brand">Учебное расписание</span>
-            <select id="data-source">
-                <option value="mock">Демо-данные</option>
-                <option value="server">Реальный сервер</option>
-            </select>
+            <span class="source-label">Демо-данные</span>
         </div>
     </header>
 
     <main class="page-wrap">
         <div class="schedule-heading">
             <h1>Расписание занятий</h1>
-            <p id="publication-date">Опубликовано 28 ноября 2026</p>
+            <p id="publication-date" hidden></p>
         </div>
 
         <div class="schedule-week" id="schedule-period">
             <div class="schedule-date">
-                <h2 id="current-week">23–29 нояб.</h2>
-                <h2 id="current-day">23 ноября</h2>
-                <p id="parity-week">Чётная неделя</p>
+                <h2 id="current-week"></h2>
+                <h2 id="current-day"></h2>
+                <p id="parity-week"></p>
             </div>
 
-            <div class="buttons week-navigation">
-                <button class="arrow-button" id="button-prev-week" type="button" title="Предыдущая неделя">‹</button>
-                <button class="arrow-button" id="button-next-week" type="button" title="Следующая неделя">›</button>
-                <button id="button-cur-week" type="button">Текущая неделя</button>
-            </div>
-
-            <div class="buttons day-navigation">
-                <button class="arrow-button" id="button-prev-day" type="button" title="Предыдущий день">‹</button>
-                <input id="schedule-date-input" type="date" value="2026-11-23" title="Выбрать дату">
-                <button class="arrow-button" id="button-next-day" type="button" title="Следующий день">›</button>
-            </div>
         </div>
 
         <div class="timetable">
-            <div class="schedule-tools" id="schedule-tools">
-                <button id="schedule-filter" type="button">Все занятия ▾</button>
-                <span id="lesson-count">11 занятий за неделю</span>
+            <div class="schedule-tools">
+                <span id="lesson-count"></span>
             </div>
 
-            <div class="schedule-days" id="schedule-days">
-                <button class="day-button is-active" type="button" data-date="2026-11-23" title="Понедельник, 23 ноября">
-                    <span>Пн</span><strong>23</strong>
-                </button>
-                <button class="day-button" type="button" data-date="2026-11-24" title="Вторник, 24 ноября">
-                    <span>Вт</span><strong>24</strong>
-                </button>
-                <button class="day-button" type="button" data-date="2026-11-25" title="Среда, 25 ноября">
-                    <span>Ср</span><strong>25</strong>
-                </button>
-                <button class="day-button" type="button" data-date="2026-11-26" title="Четверг, 26 ноября">
-                    <span>Чт</span><strong>26</strong>
-                </button>
-                <button class="day-button" type="button" data-date="2026-11-27" title="Пятница, 27 ноября">
-                    <span>Пт</span><strong>27</strong>
-                </button>
-                <button class="day-button" type="button" data-date="2026-11-28" title="Суббота, 28 ноября">
-                    <span>Сб</span><strong>28</strong>
-                </button>
-                <button class="day-button" type="button" data-date="2026-11-29" title="Воскресенье, 29 ноября">
-                    <span>Вс</span><strong>29</strong>
-                </button>
-            </div>
-
-            <div class="schedule-calendar" id="schedule-calendar">
-                <div class="schedule-axis">
-                    <span>Время</span>
-                    <span>09:00–10:30</span>
-                    <span>10:45–12:15</span>
-                    <span>13:00–14:30</span>
-                </div>
-
-                <section class="schedule-day is-active" data-date="2026-11-23">
-                    <h3 class="schedule-day-heading">
-                        <span class="schedule-day-number">23</span>
-                        <span>Понедельник</span>
-                    </h3>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">09:00–10:30</p>
-                            <h4 class="lesson-name">Дискретная математика</h4>
-                            <p class="lesson-teacher">Е. В. Орлова</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 204</p>
-                            <p class="lesson-groups">ИВТ-21, ИВТ-22</p>
-                            <p class="lesson-stream">Поток</p>
-                        </article>
-                    </div>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">10:45–12:15</p>
-                            <h4 class="lesson-name">Базы данных</h4>
-                            <p class="lesson-teacher">М. А. Соколов</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 312</p>
-                            <p class="lesson-groups">ИВТ-22</p>
-                            <p class="lesson-stream" hidden>Поток</p>
-                        </article>
-                    </div>
-                    <div class="schedule-slot"></div>
-                </section>
-
-                <section class="schedule-day" data-date="2026-11-24">
-                    <h3 class="schedule-day-heading">
-                        <span class="schedule-day-number">24</span>
-                        <span>Вторник</span>
-                    </h3>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">09:00–10:30</p>
-                            <h4 class="lesson-name">Дискретная математика</h4>
-                            <p class="lesson-teacher">Е. В. Орлова</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 312</p>
-                            <p class="lesson-groups">ИВТ-21</p>
-                            <p class="lesson-stream" hidden>Поток</p>
-                        </article>
-                    </div>
-                    <div class="schedule-slot"></div>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">13:00–14:30</p>
-                            <h4 class="lesson-name">Алгоритмы и структуры данных</h4>
-                            <p class="lesson-teacher">М. А. Соколов</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 312</p>
-                            <p class="lesson-groups">ИВТ-22</p>
-                            <p class="lesson-stream" hidden>Поток</p>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="schedule-day" data-date="2026-11-25">
-                    <h3 class="schedule-day-heading">
-                        <span class="schedule-day-number">25</span>
-                        <span>Среда</span>
-                    </h3>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">09:00–10:30</p>
-                            <h4 class="lesson-name">Линейная алгебра</h4>
-                            <p class="lesson-teacher">Е. В. Орлова</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 204</p>
-                            <p class="lesson-groups">ИВТ-21, ИВТ-22, ПИ-21</p>
-                            <p class="lesson-stream">Поток</p>
-                        </article>
-                    </div>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">10:45–12:15</p>
-                            <h4 class="lesson-name">Английский язык</h4>
-                            <p class="lesson-teacher">А. И. Ким</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 407</p>
-                            <p class="lesson-groups">ИВТ-22</p>
-                            <p class="lesson-stream" hidden>Поток</p>
-                        </article>
-                    </div>
-                    <div class="schedule-slot"></div>
-                </section>
-
-                <section class="schedule-day" data-date="2026-11-26">
-                    <h3 class="schedule-day-heading">
-                        <span class="schedule-day-number">26</span>
-                        <span>Четверг</span>
-                    </h3>
-                    <div class="schedule-slot"></div>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">10:45–12:15</p>
-                            <h4 class="lesson-name">Базы данных</h4>
-                            <p class="lesson-teacher">М. А. Соколов</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 312</p>
-                            <p class="lesson-groups">ПИ-21</p>
-                            <p class="lesson-stream" hidden>Поток</p>
-                        </article>
-                    </div>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">13:00–14:30</p>
-                            <h4 class="lesson-name">Дискретная математика</h4>
-                            <p class="lesson-teacher">Е. В. Орлова</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 204</p>
-                            <p class="lesson-groups">ИВТ-22</p>
-                            <p class="lesson-stream" hidden>Поток</p>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="schedule-day" data-date="2026-11-27">
-                    <h3 class="schedule-day-heading">
-                        <span class="schedule-day-number">27</span>
-                        <span>Пятница</span>
-                    </h3>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">09:00–10:30</p>
-                            <h4 class="lesson-name">Алгоритмы и структуры данных</h4>
-                            <p class="lesson-teacher">М. А. Соколов</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 312</p>
-                            <p class="lesson-groups">ИВТ-21, ПИ-21</p>
-                            <p class="lesson-stream">Поток</p>
-                        </article>
-                    </div>
-                    <div class="schedule-slot"></div>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">13:00–14:30</p>
-                            <h4 class="lesson-name">Английский язык</h4>
-                            <p class="lesson-teacher">А. И. Ким</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 407</p>
-                            <p class="lesson-groups">ИВТ-21</p>
-                            <p class="lesson-stream" hidden>Поток</p>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="schedule-day" data-date="2026-11-28">
-                    <h3 class="schedule-day-heading">
-                        <span class="schedule-day-number">28</span>
-                        <span>Суббота</span>
-                    </h3>
-                    <div class="schedule-slot"></div>
-                    <div class="schedule-slot">
-                        <article class="lesson">
-                            <p class="lesson-time">10:45–12:15</p>
-                            <h4 class="lesson-name">Линейная алгебра</h4>
-                            <p class="lesson-teacher">Е. В. Орлова</p>
-                            <p class="lesson-type" hidden></p>
-                            <p class="lesson-room">Ауд. 204</p>
-                            <p class="lesson-groups">ПИ-21</p>
-                            <p class="lesson-stream" hidden>Поток</p>
-                        </article>
-                    </div>
-                    <div class="schedule-slot"></div>
-                </section>
-
-                <section class="schedule-day" data-date="2026-11-29">
-                    <h3 class="schedule-day-heading">
-                        <span class="schedule-day-number">29</span>
-                        <span>Воскресенье</span>
-                    </h3>
-                    <div class="schedule-slot">
-                        <p class="schedule-empty-day">Нет занятий</p>
-                    </div>
-                    <div class="schedule-slot"></div>
-                    <div class="schedule-slot"></div>
-                </section>
-            </div>
+            <div class="schedule-calendar" id="schedule-calendar" hidden></div>
 
             <div class="schedule-state" id="schedule-state" hidden>
                 <h2 id="schedule-state-title"></h2>
                 <p id="schedule-state-copy"></p>
-                <button id="schedule-state-action" type="button" hidden>Повторить</button>
             </div>
         </div>
     </main>
-
-    <dialog class="filter-dialog" id="filter-dialog">
-        <div class="filter-heading">
-            <h2>Фильтр расписания</h2>
-            <form method="dialog">
-                <button type="submit">Закрыть</button>
-            </form>
-        </div>
-
-        <label class="filter-search">
-            Поиск по списку
-            <input id="filter-search" type="search" placeholder="Группа, преподаватель или аудитория">
-        </label>
-
-        <fieldset class="filter-group" id="filter-groups">
-            <legend>Группы</legend>
-        </fieldset>
-        <fieldset class="filter-group" id="filter-teachers">
-            <legend>Преподаватели</legend>
-        </fieldset>
-        <fieldset class="filter-group" id="filter-auditoriums">
-            <legend>Аудитории</legend>
-        </fieldset>
-
-        <p id="filter-empty" hidden>Ничего не найдено</p>
-        <button id="filter-reset" type="button" hidden>Сбросить фильтры</button>
-    </dialog>
 
     <template id="lesson-template">
         <article class="lesson">
@@ -310,13 +55,6 @@
             <p class="lesson-groups"></p>
             <p class="lesson-stream" hidden>Поток</p>
         </article>
-    </template>
-
-    <template id="filter-option-template">
-        <label class="filter-option">
-            <input type="radio">
-            <span></span>
-        </label>
     </template>
 </body>
 </html>
