@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a6875524-e64d-43b2-81fb-1ced283d9985">
+  <producedTypes>
+    <recordType typeId="f70cc195-2476-4d67-b556-1939b7c83f1b" valueTypeId="f2bc4783-dc15-422b-8473-5bdac9f46786"/>
+    <managerType typeId="51d685c9-8577-41db-a44d-793a208c57f2" valueTypeId="b923d321-30df-436c-8164-af056d79c228"/>
+    <selectionType typeId="b4b89e73-4b35-4b02-bdd7-21b79ec0568f" valueTypeId="9e86922f-0e09-4266-9983-0c4545a0b764"/>
+    <listType typeId="955b5759-e133-40d4-a817-7667ac9d4c0c" valueTypeId="4e819a88-d059-49e9-a541-b06a0ec02356"/>
+    <recordSetType typeId="43153529-0d1d-495f-b8d5-bf1daf993d1a" valueTypeId="c0629e44-405d-45ae-abc8-b3529222f929"/>
+    <recordKeyType typeId="092620a7-704e-44ce-94c9-a590485c6664" valueTypeId="c7581fe7-95c4-41e4-87ee-80ea1826a366"/>
+    <recordManagerType typeId="89f1fe9c-f52d-4947-852a-8ef05b58a382" valueTypeId="4ac09619-b179-4e72-ad4a-a6ab7bb7f419"/>
+  </producedTypes>
+  <name>Публикации</name>
+  <synonym>
+    <key>ru</key>
+    <value>Публикации</value>
+  </synonym>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <dimensions uuid="74d9f3fd-04f8-47dc-8a36-92ff7f29d641">
+    <name>IDПубликации</name>
+    <synonym>
+      <key>ru</key>
+      <value>ID публикации</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </dimensions>
+  <resources uuid="d0dbce25-9836-4307-9968-deb528ff807c">
+    <name>Номер</name>
+    <synonym>
+      <key>ru</key>
+      <value>Номер публикации</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="201c9264-5e5e-4655-a827-3b94c8cf4737">
+    <name>Расписание</name>
+    <synonym>
+      <key>ru</key>
+      <value>Расписание</value>
+    </synonym>
+    <type>
+      <types>DocumentRef.Расписание</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="6b799d6b-f79f-440f-8ef5-00a84235ba5a">
+    <name>СнимокОтправки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Снимок отправки</value>
+    </synonym>
+    <type>
+      <types>ValueStorage</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="0f465927-6cae-4e80-9178-f2018a004335">
+    <name>СостояниеДоставки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Состояние доставки</value>
+    </synonym>
+    <type>
+      <types>EnumRef.СостоянияДоставкиПубликации</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="80da4e14-cf17-44db-9970-7806bfe15dc8">
+    <name>ВремяСоздания</name>
+    <synonym>
+      <key>ru</key>
+      <value>Время создания</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="e5d109bd-9d7a-48f8-85c4-4e49225cdc9c">
+    <name>ВремяПоследнейПопытки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Время последней попытки</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="67bb608b-38ea-4921-a538-d29df42ddc9e">
+    <name>ТекстОшибки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Текст ошибки</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>1000</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="849367d4-14a7-4253-ab75-5d7fb4d13b09">
+    <name>ВремяУспешнойДоставки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Время успешной доставки</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="1785738b-84ec-4647-89bb-9b43a50326e0">
+    <name>IDПоследнейПопытки</name>
+    <synonym>
+      <key>ru</key>
+      <value>ID последней попытки</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+</mdclass:InformationRegister>

@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form:Form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:form="http://g5.1c.ru/v8/dt/form">
+  <items xsi:type="form:FormField">
+    <name>КомментарийУО</name>
+    <id>1</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible><common>true</common></userVisible>
+    <dataPath xsi:type="form:DataPath"><segments>КомментарийУО</segments></dataPath>
+    <type>InputField</type>
+    <readOnly>true</readOnly>
+    <extInfo xsi:type="form:InputFieldExtInfo">
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <wrap>true</wrap>
+      <textEdit>true</textEdit>
+    </extInfo>
+  </items>
+  <items xsi:type="form:FormField">
+    <name>СводкаКонфликтов</name>
+    <id>2</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible><common>true</common></userVisible>
+    <dataPath xsi:type="form:DataPath"><segments>СводкаКонфликтов</segments></dataPath>
+    <type>InputField</type>
+    <readOnly>true</readOnly>
+    <extInfo xsi:type="form:InputFieldExtInfo">
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <wrap>true</wrap>
+      <textEdit>true</textEdit>
+    </extInfo>
+  </items>
+  <items xsi:type="form:FormField">
+    <name>Доставка</name>
+    <id>13</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible><common>true</common></userVisible>
+    <dataPath xsi:type="form:DataPath"><segments>Доставка</segments></dataPath>
+    <type>InputField</type>
+    <readOnly>true</readOnly>
+    <extInfo xsi:type="form:InputFieldExtInfo">
+      <autoMaxWidth>true</autoMaxWidth>
+      <height>5</height>
+      <wrap>true</wrap>
+      <textEdit>true</textEdit>
+    </extInfo>
+  </items>
+  <items xsi:type="form:Button">
+    <name>ПовторитьОтправку</name>
+    <id>14</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible><common>true</common></userVisible>
+    <type>UsualButton</type>
+    <commandName>Form.Command.ПовторитьОтправку</commandName>
+    <representation>Auto</representation>
+    <autoMaxWidth>true</autoMaxWidth>
+    <autoMaxHeight>true</autoMaxHeight>
+  </items>
+  <items xsi:type="form:Table">
+    <name>Занятия</name>
+    <id>3</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible><common>true</common></userVisible>
+    <dataPath xsi:type="form:DataPath"><segments>Занятия</segments></dataPath>
+    <titleLocation>None</titleLocation>
+    <items xsi:type="form:FormField">
+      <name>ЗанятияДата</name>
+      <id>4</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <dataPath xsi:type="form:DataPath"><segments>Занятия.Дата</segments></dataPath>
+      <type>LabelField</type>
+      <showInHeader>true</showInHeader>
+      <extInfo xsi:type="form:LabelFieldExtInfo"><autoMaxWidth>true</autoMaxWidth></extInfo>
+    </items>
+    <items xsi:type="form:FormField">
+      <name>ЗанятияНачало</name>
+      <id>5</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <dataPath xsi:type="form:DataPath"><segments>Занятия.Начало</segments></dataPath>
+      <type>LabelField</type>
+      <showInHeader>true</showInHeader>
+      <extInfo xsi:type="form:LabelFieldExtInfo"><autoMaxWidth>true</autoMaxWidth></extInfo>
+    </items>
+    <items xsi:type="form:FormField">
+      <name>ЗанятияОкончание</name>
+      <id>6</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <dataPath xsi:type="form:DataPath"><segments>Занятия.Окончание</segments></dataPath>
+      <type>LabelField</type>
+      <showInHeader>true</showInHeader>
+      <extInfo xsi:type="form:LabelFieldExtInfo"><autoMaxWidth>true</autoMaxWidth></extInfo>
+    </items>
+    <items xsi:type="form:FormField">
+      <name>ЗанятияДисциплина</name>
+      <id>7</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <dataPath xsi:type="form:DataPath"><segments>Занятия.НазваниеДисциплины</segments></dataPath>
+      <type>LabelField</type>
+      <showInHeader>true</showInHeader>
+      <extInfo xsi:type="form:LabelFieldExtInfo"><autoMaxWidth>true</autoMaxWidth></extInfo>
+    </items>
+    <items xsi:type="form:FormField">
+      <name>ЗанятияПреподаватель</name>
+      <id>8</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <dataPath xsi:type="form:DataPath"><segments>Занятия.ФИОПреподавателя</segments></dataPath>
+      <type>LabelField</type>
+      <showInHeader>true</showInHeader>
+      <extInfo xsi:type="form:LabelFieldExtInfo"><autoMaxWidth>true</autoMaxWidth></extInfo>
+    </items>
+    <items xsi:type="form:FormField">
+      <name>ЗанятияАудитория</name>
+      <id>9</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <dataPath xsi:type="form:DataPath"><segments>Занятия.НазваниеАудитории</segments></dataPath>
+      <type>LabelField</type>
+      <showInHeader>true</showInHeader>
+      <extInfo xsi:type="form:LabelFieldExtInfo"><autoMaxWidth>true</autoMaxWidth></extInfo>
+    </items>
+    <items xsi:type="form:FormField">
+      <name>ЗанятияГруппы</name>
+      <id>10</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <dataPath xsi:type="form:DataPath"><segments>Занятия.Группы</segments></dataPath>
+      <type>LabelField</type>
+      <showInHeader>true</showInHeader>
+      <extInfo xsi:type="form:LabelFieldExtInfo"><autoMaxWidth>true</autoMaxWidth></extInfo>
+    </items>
+    <commandBarLocation>None</commandBarLocation>
+    <autoMaxWidth>true</autoMaxWidth>
+    <autoMaxHeight>true</autoMaxHeight>
+    <autoMaxRowsCount>true</autoMaxRowsCount>
+    <header>true</header>
+    <headerHeight>1</headerHeight>
+    <horizontalScrollBar>AutoUse</horizontalScrollBar>
+    <verticalScrollBar>AutoUse</verticalScrollBar>
+    <horizontalLines>true</horizontalLines>
+    <useAlternationRowColor>true</useAlternationRowColor>
+    <horizontalStretch>true</horizontalStretch>
+    <verticalStretch>true</verticalStretch>
+    <rowFilter xsi:type="core:UndefinedValue"/>
+  </items>
+  <autoCommandBar>
+    <name>ФормаКоманднаяПанель</name>
+    <id>-1</id>
+    <items xsi:type="form:Button">
+      <name>Одобрить</name>
+      <id>11</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <commandName>Form.Command.Одобрить</commandName>
+      <representation>Auto</representation>
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <placementArea>UserCmds</placementArea>
+    </items>
+    <items xsi:type="form:Button">
+      <name>Вернуть</name>
+      <id>12</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <commandName>Form.Command.Вернуть</commandName>
+      <representation>Auto</representation>
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <placementArea>UserCmds</placementArea>
+    </items>
+    <horizontalAlign>Left</horizontalAlign>
+  </autoCommandBar>
+  <handlers>
+    <event>OnCreateAtServer</event>
+    <name>ПриСозданииНаСервере</name>
+  </handlers>
+  <group>Vertical</group>
+  <enabled>true</enabled>
+  <showTitle>true</showTitle>
+  <showCloseButton>true</showCloseButton>
+  <attributes>
+    <name>Расписание</name>
+    <id>1</id>
+    <valueType><types>DocumentRef.Расписание</types></valueType>
+    <view><common>true</common></view>
+    <edit><common>true</common></edit>
+  </attributes>
+  <attributes>
+    <name>IDЗапуска</name>
+    <id>2</id>
+    <valueType><types>String</types><stringQualifiers><length>36</length></stringQualifiers></valueType>
+    <view><common>true</common></view>
+    <edit><common>true</common></edit>
+  </attributes>
+  <attributes>
+    <name>КомментарийУО</name>
+    <title><key>ru</key><value>Комментарий учебного отдела</value></title>
+    <id>3</id>
+    <valueType><types>String</types><stringQualifiers><length>1000</length></stringQualifiers></valueType>
+    <view><common>true</common></view>
+    <edit><common>true</common></edit>
+  </attributes>
+  <attributes>
+    <name>СводкаКонфликтов</name>
+    <title><key>ru</key><value>Конфликты</value></title>
+    <id>4</id>
+    <valueType><types>String</types><stringQualifiers/></valueType>
+    <view><common>true</common></view>
+    <edit><common>true</common></edit>
+  </attributes>
+  <attributes>
+    <name>Занятия</name>
+    <id>5</id>
+    <valueType><types>ValueTable</types></valueType>
+    <view><common>true</common></view>
+    <edit><common>true</common></edit>
+    <columns>
+      <name>Дата</name>
+      <title><key>ru</key><value>Дата</value></title>
+      <id>6</id>
+      <valueType><types>Date</types><dateQualifiers><dateFractions>Date</dateFractions></dateQualifiers></valueType>
+      <view><common>true</common></view>
+      <edit><common>true</common></edit>
+    </columns>
+    <columns>
+      <name>Начало</name>
+      <title><key>ru</key><value>Начало</value></title>
+      <id>7</id>
+      <valueType><types>Date</types><dateQualifiers><dateFractions>Time</dateFractions></dateQualifiers></valueType>
+      <view><common>true</common></view>
+      <edit><common>true</common></edit>
+    </columns>
+    <columns>
+      <name>Окончание</name>
+      <title><key>ru</key><value>Окончание</value></title>
+      <id>8</id>
+      <valueType><types>Date</types><dateQualifiers><dateFractions>Time</dateFractions></dateQualifiers></valueType>
+      <view><common>true</common></view>
+      <edit><common>true</common></edit>
+    </columns>
+    <columns>
+      <name>НазваниеДисциплины</name>
+      <title><key>ru</key><value>Дисциплина</value></title>
+      <id>9</id>
+      <valueType><types>String</types><stringQualifiers/></valueType>
+      <view><common>true</common></view>
+      <edit><common>true</common></edit>
+    </columns>
+    <columns>
+      <name>ФИОПреподавателя</name>
+      <title><key>ru</key><value>Преподаватель</value></title>
+      <id>10</id>
+      <valueType><types>String</types><stringQualifiers/></valueType>
+      <view><common>true</common></view>
+      <edit><common>true</common></edit>
+    </columns>
+    <columns>
+      <name>НазваниеАудитории</name>
+      <title><key>ru</key><value>Аудитория</value></title>
+      <id>11</id>
+      <valueType><types>String</types><stringQualifiers/></valueType>
+      <view><common>true</common></view>
+      <edit><common>true</common></edit>
+    </columns>
+    <columns>
+      <name>Группы</name>
+      <title><key>ru</key><value>Группы</value></title>
+      <id>12</id>
+      <valueType><types>String</types><stringQualifiers/></valueType>
+      <view><common>true</common></view>
+      <edit><common>true</common></edit>
+    </columns>
+  </attributes>
+  <attributes>
+    <name>Доставка</name>
+    <title><key>ru</key><value>Доставка публикации</value></title>
+    <id>13</id>
+    <valueType><types>String</types><stringQualifiers/></valueType>
+    <view><common>true</common></view>
+    <edit><common>true</common></edit>
+  </attributes>
+  <formCommands>
+    <name>Одобрить</name>
+    <title><key>ru</key><value>Одобрить</value></title>
+    <id>1</id>
+    <use><common>true</common></use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler><name>Одобрить</name></handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>Вернуть</name>
+    <title><key>ru</key><value>Вернуть на доработку</value></title>
+    <id>2</id>
+    <use><common>true</common></use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler><name>Вернуть</name></handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ПовторитьОтправку</name>
+    <title><key>ru</key><value>Повторить отправку</value></title>
+    <id>3</id>
+    <use><common>true</common></use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler><name>ПовторитьОтправку</name></handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+  </formCommands>
+  <parameters>
+    <name>Расписание</name>
+    <valueType><types>DocumentRef.Расписание</types></valueType>
+  </parameters>
+  <commandInterface>
+    <navigationPanel/>
+    <commandBar/>
+  </commandInterface>
+</form:Form>

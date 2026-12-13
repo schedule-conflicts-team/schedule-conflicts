@@ -228,4 +228,13 @@
     <usePurposes>PersonalComputer</usePurposes>
     <usePurposes>MobileDevice</usePurposes>
   </forms>
+  <forms uuid="3c290f8f-7433-4988-af24-b73c6da4b80e">
+    <name>ФормаРассмотрения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Снимок расписания</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
 </mdclass:Document>
