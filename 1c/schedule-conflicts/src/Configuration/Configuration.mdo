@@ -39,8 +39,14 @@
     </synonym>
     <languageCode>ru</languageCode>
   </languages>
+  <roles>Role.АдминистраторБазы</roles>
+  <roles>Role.АдминистраторРасписания</roles>
+  <roles>Role.УчебныйОтдел</roles>
+  <subsystems>Subsystem.Расписания</subsystems>
+  <subsystems>Subsystem.Справочники</subsystems>
   <commonModules>CommonModule.АктуальностьПроверокРасписанияСервер</commonModules>
   <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
+  <commonModules>CommonModule.ПраваРасписанияСервер</commonModules>
   <commonModules>CommonModule.ПроверкаДанныхЗанятийСервер</commonModules>
   <commonModules>CommonModule.ПроверкаКонфликтовРасписанияСервер</commonModules>
   <commonModules>CommonModule.РезультатыПроверкиРасписанияСервер</commonModules>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Role xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="19bb7d81-da0e-4439-a117-fe69fd77175d">
+  <name>АдминистраторРасписания</name>
+  <synonym>
+    <key>ru</key>
+    <value>Администратор расписания</value>
+  </synonym>
+</mdclass:Role>
