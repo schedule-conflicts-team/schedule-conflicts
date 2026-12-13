@@ -120,6 +120,28 @@
         <autoMaxHeight>true</autoMaxHeight>
       </extInfo>
     </items>
+    <items xsi:type="form:FormField">
+      <name>ПричинаОтклонения</name>
+      <id>36</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <dataPath xsi:type="form:DataPath">
+        <segments>Список.ПричинаОтклонения</segments>
+      </dataPath>
+      <title>
+        <key>ru</key>
+        <value>Причина возврата</value>
+      </title>
+      <type>LabelField</type>
+      <showInHeader>true</showInHeader>
+      <extInfo xsi:type="form:LabelFieldExtInfo">
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+      </extInfo>
+    </items>
     <commandBarLocation>Top</commandBarLocation>
     <autoCommandBar>
       <name>СписокКоманднаяПанель</name>
@@ -174,11 +196,29 @@
         <placementArea>UserCmds</placementArea>
         <representationInContextMenu>Auto</representationInContextMenu>
       </items>
+      <items xsi:type="form:Button">
+        <name>ОткрытьСнимок</name>
+        <id>37</id>
+        <visible>true</visible>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <commandName>Form.Command.ОткрытьСнимок</commandName>
+        <representation>Auto</representation>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <placementArea>UserCmds</placementArea>
+        <representationInContextMenu>Auto</representationInContextMenu>
+      </items>
       <horizontalAlign>Left</horizontalAlign>
     </autoCommandBar>
     <handlers>
       <event>OnActivateRow</event>
       <name>СписокПриАктивизацииСтроки</name>
+    </handlers>
+    <handlers>
+      <event>Selection</event>
+      <name>СписокВыбор</name>
     </handlers>
     <searchStringAddition>
       <name>СписокСтрокаПоиска</name>
@@ -519,6 +559,23 @@
     <action xsi:type="form:FormCommandHandlerContainer">
       <handler>
         <name>ПередатьНаСогласование</name>
+      </handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ОткрытьСнимок</name>
+    <title>
+      <key>ru</key>
+      <value>Открыть снимок</value>
+    </title>
+    <id>7</id>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ОткрытьСнимок</name>
       </handler>
     </action>
     <currentRowUse>Auto</currentRowUse>
