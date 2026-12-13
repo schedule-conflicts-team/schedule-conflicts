@@ -151,4 +151,20 @@
     <maxValue xsi:type="core:UndefinedValue"/>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
+  <resources uuid="1785738b-84ec-4647-89bb-9b43a50326e0">
+    <name>IDПоследнейПопытки</name>
+    <synonym>
+      <key>ru</key>
+      <value>ID последней попытки</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
 </mdclass:InformationRegister>

@@ -45,6 +45,7 @@
   <subsystems>Subsystem.Расписания</subsystems>
   <subsystems>Subsystem.Справочники</subsystems>
   <commonModules>CommonModule.АктуальностьПроверокРасписанияСервер</commonModules>
+  <commonModules>CommonModule.ДоставкаПубликацииСервер</commonModules>
   <commonModules>CommonModule.ЗащитаСправочников</commonModules>
   <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
   <commonModules>CommonModule.ПодготовкаПубликацииСервер</commonModules>
