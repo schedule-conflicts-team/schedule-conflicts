@@ -45,11 +45,14 @@
   <subsystems>Subsystem.Расписания</subsystems>
   <subsystems>Subsystem.Справочники</subsystems>
   <commonModules>CommonModule.АктуальностьПроверокРасписанияСервер</commonModules>
+  <commonModules>CommonModule.ЗащитаСправочников</commonModules>
   <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
   <commonModules>CommonModule.ПраваРасписанияСервер</commonModules>
   <commonModules>CommonModule.ПроверкаДанныхЗанятийСервер</commonModules>
   <commonModules>CommonModule.ПроверкаКонфликтовРасписанияСервер</commonModules>
   <commonModules>CommonModule.РезультатыПроверкиРасписанияСервер</commonModules>
+  <eventSubscriptions>EventSubscription.ЗащитаСправочниковПередЗаписью</eventSubscriptions>
+  <eventSubscriptions>EventSubscription.ЗащитаСправочниковПередУдалением</eventSubscriptions>
   <catalogs>Catalog.Аудитории</catalogs>
   <catalogs>Catalog.Группы</catalogs>
   <catalogs>Catalog.Дисциплины</catalogs>
