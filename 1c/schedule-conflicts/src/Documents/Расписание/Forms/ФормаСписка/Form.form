@@ -45,10 +45,6 @@
     <dataPath xsi:type="form:DataPath">
       <segments>Список</segments>
     </dataPath>
-    <handlers>
-      <event>OnActivateRow</event>
-      <name>СписокПриАктивизацииСтроки</name>
-    </handlers>
     <defaultItem>true</defaultItem>
     <titleLocation>None</titleLocation>
     <items xsi:type="form:FormField">
@@ -124,7 +120,7 @@
         <autoMaxHeight>true</autoMaxHeight>
       </extInfo>
     </items>
-    <commandBarLocation>None</commandBarLocation>
+    <commandBarLocation>Top</commandBarLocation>
     <autoCommandBar>
       <name>СписокКоманднаяПанель</name>
       <id>5</id>
@@ -153,8 +149,37 @@
         <placementArea>UserCmds</placementArea>
         <representationInContextMenu>Auto</representationInContextMenu>
       </items>
+      <items xsi:type="form:Button">
+        <name>СписокОткрытьКалендарь</name>
+        <id>30</id>
+        <visible>true</visible>
+        <enabled>false</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <extendedTooltip>
+          <name>СписокОткрытьКалендарьРасширеннаяПодсказка</name>
+          <id>31</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <commandName>Form.Command.ОткрытьКалендарь</commandName>
+        <representation>Auto</representation>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <placementArea>UserCmds</placementArea>
+        <representationInContextMenu>Auto</representationInContextMenu>
+      </items>
       <horizontalAlign>Left</horizontalAlign>
     </autoCommandBar>
+    <handlers>
+      <event>OnActivateRow</event>
+      <name>СписокПриАктивизацииСтроки</name>
+    </handlers>
     <searchStringAddition>
       <name>СписокСтрокаПоиска</name>
       <id>7</id>
@@ -307,14 +332,14 @@
     </items>
     <items xsi:type="form:Button">
       <name>ПроверитьРасписание</name>
-      <id>30</id>
+      <id>32</id>
       <visible>true</visible>
       <userVisible>
         <common>true</common>
       </userVisible>
       <extendedTooltip>
         <name>ПроверитьРасписаниеРасширеннаяПодсказка</name>
-        <id>31</id>
+        <id>33</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -331,7 +356,7 @@
     </items>
     <items xsi:type="form:Button">
       <name>ПоказатьСводкуПроверки</name>
-      <id>32</id>
+      <id>34</id>
       <visible>true</visible>
       <enabled>true</enabled>
       <userVisible>
@@ -346,7 +371,7 @@
     </items>
     <items xsi:type="form:Button">
       <name>ПередатьНаСогласование</name>
-      <id>33</id>
+      <id>35</id>
       <visible>true</visible>
       <userVisible>
         <common>true</common>
@@ -431,12 +456,29 @@
     <currentRowUse>Auto</currentRowUse>
   </formCommands>
   <formCommands>
+    <name>ОткрытьКалендарь</name>
+    <title>
+      <key>ru</key>
+      <value>Открыть календарь</value>
+    </title>
+    <id>3</id>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ОткрытьКалендарь</name>
+      </handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+  </formCommands>
+  <formCommands>
     <name>ПроверитьРасписание</name>
     <title>
       <key>ru</key>
       <value>Проверить расписание</value>
     </title>
-    <id>3</id>
+    <id>4</id>
     <use>
       <common>true</common>
     </use>
@@ -453,7 +495,7 @@
       <key>ru</key>
       <value>Сводка проверки</value>
     </title>
-    <id>4</id>
+    <id>5</id>
     <use>
       <common>true</common>
     </use>
@@ -470,7 +512,7 @@
       <key>ru</key>
       <value>Передать на согласование</value>
     </title>
-    <id>5</id>
+    <id>6</id>
     <use>
       <common>true</common>
     </use>

@@ -180,4 +180,13 @@
     </attributes>
     <lineNumberLength>9</lineNumberLength>
   </tabularSections>
+  <forms uuid="fb61fbae-94d3-4bd8-a34f-b5269e43c031">
+    <name>ФормаПросмотраЗанятия</name>
+    <synonym>
+      <key>ru</key>
+      <value>Просмотр занятия</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
 </mdclass:Catalog>
