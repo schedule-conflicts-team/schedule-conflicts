@@ -395,6 +395,18 @@
       <representationInContextMenu>Auto</representationInContextMenu>
     </items>
     <items xsi:type="form:Button">
+      <name>ПоказатьКонфликты</name>
+      <id>40</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <commandName>Form.Command.ПоказатьКонфликты</commandName>
+      <representation>Auto</representation>
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <placementArea>UserCmds</placementArea>
+    </items>
+    <items xsi:type="form:Button">
       <name>ПоказатьСводкуПроверки</name>
       <id>34</id>
       <visible>true</visible>
@@ -619,6 +631,16 @@
       <handler>
         <name>ИмпортЗанятий</name>
       </handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ПоказатьКонфликты</name>
+    <title><key>ru</key><value>Конфликты</value></title>
+    <id>9</id>
+    <use><common>true</common></use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler><name>ПоказатьКонфликты</name></handler>
     </action>
     <currentRowUse>Auto</currentRowUse>
   </formCommands>
