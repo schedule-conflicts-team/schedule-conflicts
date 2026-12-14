@@ -1,14 +1,35 @@
 import json
+import logging
 from hmac import compare_digest
 from typing import Annotated, NoReturn
 
 from fastapi import Depends, FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from psycopg import OperationalError
 from pydantic import ValidationError
 from pydantic_settings import BaseSettings
 
 from .publication import PublicationSnapshot
+from .publication_storage import PublicationResult, apply_publication
+
+
+logger = logging.getLogger(__name__)
+PUBLICATION_CONFLICTS = {
+    PublicationResult.PUBLICATION_ID_REUSED: (
+        "Идентификатор публикации уже занят другим содержимым",
+        "Публикация с этим ID уже принята с другим содержимым или номером.",
+    ),
+    PublicationResult.STALE_PUBLICATION: (
+        "Устаревшая версия публикации",
+        "Уже опубликовано расписание с более высоким номером.",
+    ),
+    PublicationResult.PUBLICATION_NUMBER_REUSED: (
+        "Номер публикации уже занят другим расписанием",
+        "Этот номер уже назначен публикации с другим ID.",
+    ),
+}
 
 
 class Settings(BaseSettings):
@@ -48,13 +69,31 @@ def reject_json_constant(value: str) -> NoReturn:
     raise ValueError(f"{value} не входит в синтаксис JSON.")
 
 
-def save_publication(snapshot: PublicationSnapshot) -> JSONResponse:
-    return problem(
-        503,
-        "storage_unavailable",
-        "Хранилище временно недоступно",
-        "Сохранение публикаций в PostgreSQL пока недоступно.",
-    )
+async def save_publication(snapshot: PublicationSnapshot, payload: dict[str, object]) -> JSONResponse:
+    try:
+        result = await run_in_threadpool(apply_publication, settings.database_url, snapshot, payload)
+    except OperationalError:
+        return problem(
+            503,
+            "storage_unavailable",
+            "Хранилище временно недоступно",
+            "PostgreSQL недоступен. Повторите отправку позже.",
+        )
+    except Exception:
+        logger.exception("Не удалось сохранить публикацию %s", snapshot.publication.id)
+        return problem(500, "internal_error", "Внутренняя ошибка сервера", "Не удалось сохранить публикацию.")
+
+    if result in (PublicationResult.ACCEPTED, PublicationResult.DUPLICATE):
+        return JSONResponse(
+            content={
+                "result": result.value,
+                "publication_id": str(snapshot.publication.id),
+                "number": snapshot.publication.number,
+            },
+        )
+
+    title, detail = PUBLICATION_CONFLICTS[result]
+    return problem(409, result.value, title, detail)
 
 
 @app.post("/api/internal/publications")
@@ -89,4 +128,4 @@ async def submit_publication(
         detail = f"{location}: {message}" if location else message
         return problem(422, "validation_failed", "Снимок не прошёл проверку", detail)
 
-    return save_publication(snapshot)
+    return await save_publication(snapshot, data)
