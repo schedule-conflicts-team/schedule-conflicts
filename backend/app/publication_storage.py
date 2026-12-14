@@ -1,8 +1,52 @@
+import json
 from datetime import time
+from enum import StrEnum
+from hashlib import sha256
 
-from psycopg import Connection, sql
+from psycopg import Connection, IsolationLevel, connect, sql
 
 from .publication import PublicationSnapshot
+
+
+class PublicationResult(StrEnum):
+    ACCEPTED = "accepted"
+    DUPLICATE = "duplicate"
+    PUBLICATION_ID_REUSED = "publication_id_reused"
+    STALE_PUBLICATION = "stale_publication"
+    PUBLICATION_NUMBER_REUSED = "publication_number_reused"
+
+
+def apply_publication(
+    database_url: str, snapshot: PublicationSnapshot, payload: dict[str, object]
+) -> PublicationResult:
+    publication = snapshot.publication
+    canonical_json = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    content_hash = sha256(canonical_json.encode("utf-8")).hexdigest()
+
+    with connect(database_url) as connection:
+        connection.isolation_level = IsolationLevel.READ_COMMITTED
+        connection.execute("LOCK TABLE publications IN SHARE ROW EXCLUSIVE MODE")
+
+        previous = connection.execute(
+            "SELECT number, content_hash FROM publications WHERE id = %s",
+            (publication.id,),
+        ).fetchone()
+        if previous is not None:
+            if previous == (publication.number, content_hash):
+                return PublicationResult.DUPLICATE
+            return PublicationResult.PUBLICATION_ID_REUSED
+
+        current = connection.execute("SELECT number FROM publications ORDER BY number DESC LIMIT 1").fetchone()
+        if current is not None:
+            current_number = current[0]
+            if publication.number < current_number:
+                return PublicationResult.STALE_PUBLICATION
+            if publication.number == current_number:
+                return PublicationResult.PUBLICATION_NUMBER_REUSED
+
+        store_publication(connection, snapshot, content_hash)
+
+    return PublicationResult.ACCEPTED
 
 
 def store_publication(connection: Connection, snapshot: PublicationSnapshot, content_hash: str) -> None:
