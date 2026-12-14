@@ -425,7 +425,7 @@
     </items>
     <items xsi:type="form:Button">
       <name>ФормаИмпортЗанятий</name>
-      <id>36</id>
+      <id>38</id>
       <visible>true</visible>
       <enabled>true</enabled>
       <userVisible>
@@ -433,7 +433,7 @@
       </userVisible>
       <extendedTooltip>
         <name>ФормаИмпортЗанятийРасширеннаяПодсказка</name>
-        <id>37</id>
+        <id>39</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
