@@ -1,18 +1,22 @@
 import json
 import logging
+import re
 from hmac import compare_digest
 from typing import Annotated, NoReturn
+from urllib.parse import parse_qs
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from psycopg import OperationalError
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
+from pydantic_core import ErrorDetails
 from pydantic_settings import BaseSettings
 
-from .publication import PublicationSnapshot
+from .publication import CalendarDate, Identifier, PublicationSnapshot
 from .publication_storage import PublicationResult, apply_publication
+from .schedule_storage import read_schedule
 
 
 logger = logging.getLogger(__name__)
@@ -35,6 +39,14 @@ PUBLICATION_CONFLICTS = {
 class Settings(BaseSettings):
     database_url: str
     service_token: str
+
+
+class ScheduleQuery(BaseModel):
+    date_from: CalendarDate
+    date_to: CalendarDate
+    group_id: Identifier | None = None
+    teacher_id: Identifier | None = None
+    audience_id: Identifier | None = None
 
 
 settings = Settings()
@@ -63,6 +75,49 @@ def problem(
             "code": code,
         },
     )
+
+
+def validation_detail(error: ErrorDetails) -> str:
+    location = ".".join(map(str, error["loc"]))
+    message = error["msg"].removeprefix("Value error, ")
+    return f"{location}: {message}" if location else message
+
+
+@app.get("/api/schedule")
+def get_schedule(request: Request) -> JSONResponse:
+    raw_query = request.scope["query_string"]
+    try:
+        if re.search(rb"%(?![0-9a-fA-F]{2})", raw_query):
+            raise ValueError("Некорректное процентное кодирование.")
+        parameters = parse_qs(raw_query.decode("ascii"), keep_blank_values=True, strict_parsing=True, errors="strict")
+    except ValueError:
+        return problem(400, "bad_request", "Некорректный запрос", "Строка запроса не может быть разобрана.")
+
+    try:
+        query = ScheduleQuery.model_validate(
+            {name: values[0] if len(values) == 1 else values for name, values in parameters.items()}
+        )
+    except ValidationError as exc:
+        error = exc.errors(include_url=False, include_context=False, include_input=False)[0]
+        return problem(422, "invalid_query_parameters", "Некорректные параметры запроса", validation_detail(error))
+
+    if query.date_from > query.date_to:
+        return problem(422, "invalid_date_range", "Некорректный диапазон дат", "date_from должен быть не позже date_to.")
+
+    try:
+        schedule = read_schedule(
+            settings.database_url,
+            query.date_from,
+            query.date_to,
+            group_id=query.group_id,
+            teacher_id=query.teacher_id,
+            audience_id=query.audience_id,
+        )
+    except Exception:
+        logger.exception("Не удалось прочитать опубликованное расписание")
+        return problem(500, "internal_error", "Внутренняя ошибка сервера", "Не удалось прочитать опубликованное расписание.")
+
+    return JSONResponse(content=schedule)
 
 
 def reject_json_constant(value: str) -> NoReturn:
@@ -123,9 +178,6 @@ async def submit_publication(
         error = exc.errors(include_url=False, include_context=False, include_input=False)[0]
         if error["type"] == "unsupported_schema_version":
             return problem(422, error["type"], "Неподдерживаемая версия формата снимка", error["msg"])
-        location = ".".join(map(str, error["loc"]))
-        message = error["msg"].removeprefix("Value error, ")
-        detail = f"{location}: {message}" if location else message
-        return problem(422, "validation_failed", "Снимок не прошёл проверку", detail)
+        return problem(422, "validation_failed", "Снимок не прошёл проверку", validation_detail(error))
 
     return await save_publication(snapshot, data)
