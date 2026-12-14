@@ -1,7 +1,7 @@
 # Модель хранения данных 1С
 
 > Примерная рабочая версия модели хранения данных и правил записи в подсистеме 1С.
-> Связано: [Архитектура 1С](1c.md); [Требования MoSCoW](../analysis/requirements_moscow.md); [Приёмочные сценарии](../testing/acceptance-scenarios.md)
+> Связано: [Архитектура 1С](1c.md); [Требования MoSCoW](../analysis/requirements_moscow.md); [Приёмочные сценарии](../testing/acceptance-scenarios.md); [ERD модели хранения](erd/erd.svg)
 
 Схема PostgreSQL и контракты обмена относятся к отдельным документам раздела
 [архитектуры](../README.md#разделы).
