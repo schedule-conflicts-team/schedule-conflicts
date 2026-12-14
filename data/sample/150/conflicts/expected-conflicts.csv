@@ -1,0 +1,5 @@
+﻿type;date;start_time;end_time;resource_code;lesson_row_1;lesson_row_2;people;capacity
+audience;2026-09-01;11:00;12:10;A00000001;2;3;;
+teacher;2026-09-01;13:00;13:50;T00000080;4;5;;
+group;2026-09-01;14:00;14:50;G00000008;6;7;;
+capacity;2026-09-01;15:00;15:50;A00000050;8;;35;30
