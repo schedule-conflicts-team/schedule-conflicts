@@ -186,6 +186,18 @@
       <autoMaxHeight>true</autoMaxHeight>
       <placementArea>UserCmds</placementArea>
     </items>
+    <items xsi:type="form:Button">
+      <name>ПоказатьКонфликты</name>
+      <id>35</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible><common>true</common></userVisible>
+      <commandName>Form.Command.ПоказатьКонфликты</commandName>
+      <representation>Auto</representation>
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <placementArea>UserCmds</placementArea>
+    </items>
     <horizontalAlign>Left</horizontalAlign>
   </autoCommandBar>
   <handlers>
@@ -324,6 +336,16 @@
     <use><common>true</common></use>
     <action xsi:type="form:FormCommandHandlerContainer">
       <handler><name>ПовторитьОтправку</name></handler>
+    </action>
+    <currentRowUse>Auto</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ПоказатьКонфликты</name>
+    <title><key>ru</key><value>Конфликты расписания</value></title>
+    <id>4</id>
+    <use><common>true</common></use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler><name>ПоказатьКонфликты</name></handler>
     </action>
     <currentRowUse>Auto</currentRowUse>
   </formCommands>

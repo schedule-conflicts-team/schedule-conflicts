@@ -352,4 +352,9 @@
 			<value>true</value>
 		</right>
 	</object>
+	<object>
+		<name>Report.КонфликтыРасписания</name>
+		<right><name>Use</name><value>true</value></right>
+		<right><name>View</name><value>true</value></right>
+	</object>
 </Rights>

@@ -283,4 +283,38 @@
     <maxValue xsi:type="core:UndefinedValue"/>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
+  <resources uuid="dd4ba8a5-05f0-4b9d-9ceb-00a5beee7245">
+    <name>ГруппоДнейВсего</name>
+    <synonym>
+      <key>ru</key>
+      <value>Сочетаний группа–день с занятиями</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
+  <resources uuid="04d0b507-8fb5-43aa-aa7e-fd85c91cd0c1">
+    <name>ГруппоДнейБезКонфликтов</name>
+    <synonym>
+      <key>ru</key>
+      <value>Сочетаний группа–день без конфликтов</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
 </mdclass:InformationRegister>

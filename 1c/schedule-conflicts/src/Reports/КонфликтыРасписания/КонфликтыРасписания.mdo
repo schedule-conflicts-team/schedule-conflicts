@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="f62bc9f3-821d-4c05-a34b-6e670d94891c">
+  <producedTypes>
+    <objectType typeId="2d2fe5f4-9d6c-4bfd-a470-b55b4bffb4c3" valueTypeId="56411daa-c8d2-4068-a894-bf112361c4bd"/>
+    <managerType typeId="aa275689-b970-4765-8101-c3d44a05ab03" valueTypeId="e2279dcd-0ea4-48ef-9abc-73ea5fd4cf3a"/>
+  </producedTypes>
+  <name>КонфликтыРасписания</name>
+  <synonym>
+    <key>ru</key>
+    <value>Конфликты расписания</value>
+  </synonym>
+  <defaultForm>Report.КонфликтыРасписания.Form.ФормаКонфликтов</defaultForm>
+  <forms uuid="fa484425-6ae5-47dd-a065-449ec6848818">
+    <name>ФормаКонфликтов</name>
+    <synonym>
+      <key>ru</key>
+      <value>Конфликты расписания</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+</mdclass:Report>
