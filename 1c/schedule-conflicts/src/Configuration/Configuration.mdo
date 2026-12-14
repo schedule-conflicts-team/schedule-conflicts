@@ -39,14 +39,15 @@
     </synonym>
     <languageCode>ru</languageCode>
   </languages>
+  <subsystems>Subsystem.Расписания</subsystems>
+  <subsystems>Subsystem.Справочники</subsystems>
   <roles>Role.АдминистраторБазы</roles>
   <roles>Role.АдминистраторРасписания</roles>
   <roles>Role.УчебныйОтдел</roles>
-  <subsystems>Subsystem.Расписания</subsystems>
-  <subsystems>Subsystem.Справочники</subsystems>
   <commonModules>CommonModule.АктуальностьПроверокРасписанияСервер</commonModules>
   <commonModules>CommonModule.ДоставкаПубликацииСервер</commonModules>
   <commonModules>CommonModule.ЗащитаСправочников</commonModules>
+  <commonModules>CommonModule.ИмпортЗанятийСервер</commonModules>
   <commonModules>CommonModule.ИмпортСправочниковСервер</commonModules>
   <commonModules>CommonModule.ПодготовкаПубликацииСервер</commonModules>
   <commonModules>CommonModule.ПраваРасписанияСервер</commonModules>
@@ -66,6 +67,7 @@
   <enums>Enum.СостоянияЗапускаПроверки</enums>
   <enums>Enum.СостоянияРасписания</enums>
   <enums>Enum.ТипыКонфликтов</enums>
+  <dataProcessors>DataProcessor.ИмпортЗанятий</dataProcessors>
   <dataProcessors>DataProcessor.ИмпортСправочников</dataProcessors>
   <informationRegisters>InformationRegister.ИсторияПроверок</informationRegisters>
   <informationRegisters>InformationRegister.КонфликтыПоследнегоЗапуска</informationRegisters>

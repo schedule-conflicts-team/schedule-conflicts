@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DataProcessor xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="45ddd9db-934c-4189-9d99-1f9596b3ce44">
+  <producedTypes>
+    <objectType typeId="36abbf2c-709d-4678-8f8b-6f5ea8658167" valueTypeId="2b2e140e-3729-4aae-bc7e-4542e1599271"/>
+    <managerType typeId="269ebddc-283a-4f7e-a4cd-64547b198b7d" valueTypeId="60f35c5e-4015-4f12-ba89-813c5e8c9c0a"/>
+  </producedTypes>
+  <name>ИмпортЗанятий</name>
+  <synonym>
+    <key>ru</key>
+    <value>Импорт занятий</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>DataProcessor.ИмпортЗанятий.Form.Форма</defaultForm>
+  <forms uuid="05e6e855-88bd-4523-ab81-80ba223b3207">
+    <name>Форма</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+</mdclass:DataProcessor>

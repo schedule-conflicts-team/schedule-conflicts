@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c8790ead-94bf-404d-8f9d-bb79cbb751cf">
+  <name>ИмпортЗанятийСервер</name>
+  <synonym>
+    <key>ru</key>
+    <value>Импорт занятий сервер</value>
+  </synonym>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>
