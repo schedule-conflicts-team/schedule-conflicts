@@ -194,4 +194,20 @@
     <maxValue xsi:type="core:UndefinedValue"/>
     <fillValue xsi:type="core:UndefinedValue"/>
   </resources>
+  <resources uuid="52d02150-fea1-4c0d-b5be-ed66750c3874">
+    <name>КодГруппыКонфликта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Код конфликтующей группы</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+  </resources>
 </mdclass:InformationRegister>

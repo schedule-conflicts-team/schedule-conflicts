@@ -67,6 +67,7 @@
   <enums>Enum.СостоянияЗапускаПроверки</enums>
   <enums>Enum.СостоянияРасписания</enums>
   <enums>Enum.ТипыКонфликтов</enums>
+  <reports>Report.КонфликтыРасписания</reports>
   <dataProcessors>DataProcessor.ИмпортЗанятий</dataProcessors>
   <dataProcessors>DataProcessor.ИмпортСправочников</dataProcessors>
   <informationRegisters>InformationRegister.ИсторияПроверок</informationRegisters>
