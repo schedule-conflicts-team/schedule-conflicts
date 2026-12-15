@@ -619,6 +619,26 @@
       <common>true</common>
     </edit>
   </attributes>
+  <attributes>
+    <name>IDСнимкаРассмотрения</name>
+    <id>9</id>
+    <valueType><types>String</types></valueType>
+  </attributes>
+  <attributes>
+    <name>ФильтрСнимкаПреподаватель</name>
+    <id>10</id>
+    <valueType><types>String</types></valueType>
+  </attributes>
+  <attributes>
+    <name>ФильтрСнимкаАудитория</name>
+    <id>11</id>
+    <valueType><types>String</types></valueType>
+  </attributes>
+  <attributes>
+    <name>ФильтрСнимкаГруппа</name>
+    <id>12</id>
+    <valueType><types>String</types></valueType>
+  </attributes>
   <formCommands>
     <name>ПредыдущаяНеделя</name>
     <title>
@@ -721,6 +741,10 @@
     <valueType>
       <types>DocumentRef.Расписание</types>
     </valueType>
+  </parameters>
+  <parameters>
+    <name>IDСнимка</name>
+    <valueType><types>String</types></valueType>
   </parameters>
   <commandInterface>
     <navigationPanel/>
