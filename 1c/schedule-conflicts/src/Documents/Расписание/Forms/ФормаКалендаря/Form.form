@@ -442,6 +442,10 @@
         <event>Selection</event>
         <name>КалендарьВыбор</name>
       </handlers>
+      <handlers>
+        <event>BeforeCreate</event>
+        <name>КалендарьПередСозданием</name>
+      </handlers>
       <width>50</width>
       <autoMaxWidth>true</autoMaxWidth>
       <height>10</height>
