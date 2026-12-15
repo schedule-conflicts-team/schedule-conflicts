@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+umask 077
+
+exec 9>/data/.ibsrv.lock
+flock -n 9 || { echo >&2 'Another process is using the 1C data volume'; exit 1; }
+
+if [ ! -s /data/infobase/1Cv8.1CD ]; then
+    if [ -e /data/infobase ]; then
+        echo >&2 'Existing /data/infobase has no non-empty 1Cv8.1CD; check the volume'
+        exit 1
+    fi
+
+    staging=$(mktemp -d /data/.infobase.XXXXXXXX)
+    trap 'rm -rf -- "$staging"' EXIT
+    trap 'exit 143' TERM
+    trap 'exit 130' INT
+    ibcmd infobase create --db-path="$staging" --data=/data/server
+    test -s "$staging/1Cv8.1CD"
+    mv -T -- "$staging" /data/infobase
+    trap - EXIT TERM INT
+fi
+
+if [ ! -e /data/ibsrv.yml ]; then
+    staging=$(mktemp -d /data/.config.XXXXXXXX)
+    trap 'rm -rf -- "$staging"' EXIT
+    trap 'exit 143' TERM
+    trap 'exit 130' INT
+    ibcmd server config init --http-address=any --http-port=8314 \
+        --http-base=/schedule --name=schedule --database-path=/data/infobase \
+        --out="$staging/ibsrv.yml"
+    test -s "$staging/ibsrv.yml"
+    mv -T -- "$staging/ibsrv.yml" /data/ibsrv.yml
+    rmdir "$staging"
+    trap - EXIT TERM INT
+fi
+
+exec ibsrv --config=/data/ibsrv.yml --data=/data/server --disable-ssh --disable-direct
