@@ -5,4 +5,13 @@ server {
     location = /api/schedule {
         proxy_pass ${API_ORIGIN}/api/schedule;
     }
+
+    location = /api/internal/publications {
+        client_max_body_size 20m;
+        proxy_pass ${API_ORIGIN}/api/internal/publications;
+    }
+
+    location = /health {
+        proxy_pass ${API_ORIGIN}/health;
+    }
 }

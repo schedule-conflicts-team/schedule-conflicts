@@ -1,0 +1,82 @@
+name: schedule-conflicts
+
+services:
+  onec:
+    image: schedule-1c-local:${ONEC_VERSION:-8.3.27.2342}
+    platform: linux/amd64
+    hostname: schedule-1c
+    init: true
+    stop_signal: SIGINT
+    stop_grace_period: 30s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports:
+      - "127.0.0.1:${ONEC_HTTP_PORT:-8314}:8314"
+    volumes:
+      - data:/data
+      - licenses:/var/1C/licenses
+      - profile:/home/onec/.1cv8
+      - ./secrets/1c-publications:/tmp/schedule-conflicts-private:ro
+    restart: unless-stopped
+
+  db:
+    image: docker.io/library/postgres:17.12
+    environment:
+      POSTGRES_DB: schedule
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./backend/migrations/0001_init.sql:/docker-entrypoint-initdb.d/0001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d schedule"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  backend:
+    build: backend/
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/schedule
+      SERVICE_TOKEN: ${SERVICE_TOKEN:?}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: frontend/
+    environment:
+      API_ORIGIN: http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  proxy:
+    image: caddy:2.10-alpine
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  data:
+    external: true
+    name: schedule-1c-local_data
+  licenses:
+    external: true
+    name: schedule-1c-local_licenses
+  profile:
+    external: true
+    name: schedule-1c-local_profile
+  db-data:
+  caddy-data:
+  caddy-config:
