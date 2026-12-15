@@ -385,20 +385,65 @@ main {
 }
 
 .filter-group {
-    display: grid;
-    gap: 6px;
-    min-width: 0;
-    margin: 12px 0 0;
-    padding: 0;
-    border: 0;
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
 }
 
-.filter-group legend {
-    margin-bottom: 6px;
-    padding: 0;
+.filter-group summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.filter-group summary::-webkit-details-marker {
+    display: none;
+}
+
+.filter-group summary:hover,
+.filter-group[open] summary {
+    background: var(--lesson-bg);
+}
+
+.filter-group summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.filter-group[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+.filter-count {
+    margin-left: auto;
     color: var(--muted);
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 400;
+}
+
+.filter-results {
+    display: grid;
+    gap: 6px;
+    max-height: 236px;
+    overflow-y: auto;
+    padding: 8px;
+    overflow-wrap: anywhere;
+}
+
+.filter-no-results {
+    padding: 8px;
+    color: var(--muted);
+    font-size: 14px;
 }
 
 .filter-option {
