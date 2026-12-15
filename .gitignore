@@ -1,5 +1,6 @@
 # Секреты
 .env
+/secrets/
 
 # ОС
 .DS_Store

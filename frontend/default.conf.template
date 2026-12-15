@@ -5,4 +5,8 @@ server {
     location = /api/schedule {
         proxy_pass ${API_ORIGIN}/api/schedule;
     }
+
+    location = /api/internal/publications {
+        proxy_pass ${API_ORIGIN}/api/internal/publications;
+    }
 }
