@@ -14,8 +14,8 @@
         <div class="page-wrap header-inner">
             <span class="brand">Учебное расписание</span>
             <select id="data-source">
+                <option value="server" selected>Реальный сервер</option>
                 <option value="mock">Демо-данные</option>
-                <option value="server">Реальный сервер</option>
             </select>
         </div>
     </header>
@@ -77,17 +77,20 @@
             <input id="filter-search" type="search" placeholder="Группа, преподаватель или аудитория">
         </label>
 
-        <fieldset class="filter-group" id="filter-groups">
-            <legend>Группы</legend>
-        </fieldset>
-        <fieldset class="filter-group" id="filter-teachers">
-            <legend>Преподаватели</legend>
-        </fieldset>
-        <fieldset class="filter-group" id="filter-auditoriums">
-            <legend>Аудитории</legend>
-        </fieldset>
+        <details class="filter-group" id="filter-groups">
+            <summary>Группы <span class="filter-count"></span></summary>
+            <div class="filter-results" role="radiogroup" aria-label="Группы"></div>
+        </details>
+        <details class="filter-group" id="filter-teachers">
+            <summary>Преподаватели <span class="filter-count"></span></summary>
+            <div class="filter-results" role="radiogroup" aria-label="Преподаватели"></div>
+        </details>
+        <details class="filter-group" id="filter-auditoriums">
+            <summary>Аудитории <span class="filter-count"></span></summary>
+            <div class="filter-results" role="radiogroup" aria-label="Аудитории"></div>
+        </details>
 
-        <p id="filter-empty" hidden>Ничего не найдено</p>
+        <p id="filter-empty" role="status" hidden>Ничего не найдено</p>
         <button id="filter-reset" type="button" hidden>Сбросить фильтры</button>
     </dialog>
 

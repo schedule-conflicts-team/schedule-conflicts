@@ -20,9 +20,9 @@ const filterReset = byId("filter-reset");
 const filterTemplate = byId("filter-option-template");
 
 const filterFields = [
-    { parameter: "group_id", key: "groups", fieldset: byId("filter-groups"), any: "Все группы" },
-    { parameter: "teacher_id", key: "teachers", fieldset: byId("filter-teachers"), any: "Все преподаватели" },
-    { parameter: "audience_id", key: "auditoriums", fieldset: byId("filter-auditoriums"), any: "Все аудитории" },
+    { parameter: "group_id", key: "groups", section: byId("filter-groups"), any: "Все группы" },
+    { parameter: "teacher_id", key: "teachers", section: byId("filter-teachers"), any: "Все преподаватели" },
+    { parameter: "audience_id", key: "auditoriums", section: byId("filter-auditoriums"), any: "Все аудитории" },
 ];
 
 const calendarDateFormat = new Intl.DateTimeFormat("ru-RU", {
@@ -160,27 +160,34 @@ function normalizeSearch(value) {
     return value.toLocaleLowerCase("ru").replaceAll("ё", "е").replace(/[.\s–—-]+/g, "");
 }
 
-function renderFilterOptions() {
+function renderFilterOptions({ updateSections = false } = {}) {
     const query = normalizeSearch(filterSearch.value);
     let matches = 0;
 
-    for (const { parameter, key, fieldset, any } of filterFields) {
+    for (const { parameter, key, section, any } of filterFields) {
         const entries = (filterOptions?.[key] ?? []).filter(({ name }) => normalizeSearch(name).includes(query));
         matches += entries.length;
         const allowClear = !query || parameter in selectedFilters;
-        const options = allowClear ? [{ id: "", name: any }, ...entries] : entries;
+        const options = [{ id: "", name: any }, ...entries];
 
         const controls = options.map(({ id, name }) => {
             const label = filterTemplate.content.firstElementChild.cloneNode(true);
             const input = label.querySelector("input");
+            label.hidden = id === "" && !allowClear;
             input.name = parameter;
             input.value = id;
             input.checked = (selectedFilters[parameter] ?? "") === id;
             label.querySelector("span").textContent = name;
             return label;
         });
-        fieldset.hidden = controls.length === 0;
-        fieldset.replaceChildren(fieldset.firstElementChild, ...controls);
+        section.querySelector(".filter-count").textContent = entries.length;
+        if (entries.length === 0) {
+            controls.push(element("p", "filter-no-results", "Ничего не найдено"));
+        }
+        section.querySelector(".filter-results").replaceChildren(...controls);
+        if (updateSections) {
+            section.open = query.length > 0 && entries.length > 0;
+        }
     }
 
     byId("filter-empty").hidden = query.length === 0 || matches > 0;
@@ -310,12 +317,12 @@ dayStrip.addEventListener("click", (event) => {
 
 filterButton.addEventListener("click", () => {
     filterSearch.value = "";
-    renderFilterOptions();
+    renderFilterOptions({ updateSections: true });
     filterDialog.showModal();
     filterSearch.focus();
 });
 
-filterSearch.addEventListener("input", renderFilterOptions);
+filterSearch.addEventListener("input", () => renderFilterOptions({ updateSections: true }));
 filterDialog.addEventListener("change", ({ target }) => {
     if (target.type !== "radio") {
         return;
@@ -326,6 +333,7 @@ filterDialog.addEventListener("change", ({ target }) => {
     } else {
         delete selectedFilters[target.name];
     }
+    target.closest(".filter-results").querySelector('input[value=""]').closest("label").hidden = false;
     renderFilterButton();
     loadSchedule();
 });
@@ -333,7 +341,7 @@ filterDialog.addEventListener("change", ({ target }) => {
 filterReset.addEventListener("click", () => {
     selectedFilters = {};
     filterSearch.value = "";
-    renderFilterOptions();
+    renderFilterOptions({ updateSections: true });
     renderFilterButton();
     filterSearch.focus();
     loadSchedule();
