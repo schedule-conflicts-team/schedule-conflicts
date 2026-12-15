@@ -9,6 +9,7 @@
   <items xsi:type="form:FormField">
     <name>НазваниеРасписания</name>
     <id>1</id>
+    <title><key>ru</key><value>Расписание</value></title>
     <visible>true</visible>
     <enabled>true</enabled>
     <userVisible>
@@ -39,6 +40,7 @@
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
     <extInfo xsi:type="form:InputFieldExtInfo">
+      <width>22</width>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
       <wrap>true</wrap>
@@ -47,6 +49,12 @@
       <textEdit>true</textEdit>
     </extInfo>
   </items>
+  <items xsi:type="form:FormGroup">
+    <name>НавигацияПоНеделям</name>
+    <id>35</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible><common>true</common></userVisible>
   <items xsi:type="form:Button">
     <name>ПредыдущаяНеделя</name>
     <id>13</id>
@@ -57,6 +65,7 @@
     <type>UsualButton</type>
     <commandName>Form.Command.ПредыдущаяНеделя</commandName>
     <representation>Text</representation>
+    <width>4</width>
     <autoMaxWidth>true</autoMaxWidth>
     <autoMaxHeight>true</autoMaxHeight>
   </items>
@@ -94,6 +103,7 @@
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
     <extInfo xsi:type="form:InputFieldExtInfo">
+      <width>12</width>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
       <wrap>true</wrap>
@@ -110,7 +120,6 @@
     <userVisible>
       <common>true</common>
     </userVisible>
-    <title><key>ru</key><value>—</value></title>
     <dataPath xsi:type="form:DataPath">
       <segments>КонецНедели</segments>
     </dataPath>
@@ -131,12 +140,13 @@
     </contextMenu>
     <type>InputField</type>
     <readOnly>true</readOnly>
-    <titleLocation>Left</titleLocation>
+    <titleLocation>None</titleLocation>
     <editMode>Enter</editMode>
     <showInHeader>true</showInHeader>
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
     <extInfo xsi:type="form:InputFieldExtInfo">
+      <width>12</width>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
       <wrap>true</wrap>
@@ -155,9 +165,25 @@
     <type>UsualButton</type>
     <commandName>Form.Command.СледующаяНеделя</commandName>
     <representation>Text</representation>
+    <width>4</width>
     <autoMaxWidth>true</autoMaxWidth>
     <autoMaxHeight>true</autoMaxHeight>
   </items>
+    <type>UsualGroup</type>
+    <extInfo xsi:type="form:UsualGroupExtInfo">
+      <group>AlwaysHorizontal</group>
+      <behavior>Auto</behavior>
+      <representation>None</representation>
+      <united>true</united>
+      <throughAlign>DontUse</throughAlign>
+    </extInfo>
+  </items>
+  <items xsi:type="form:FormGroup">
+    <name>КомандыКалендаря</name>
+    <id>36</id>
+    <visible>true</visible>
+    <enabled>true</enabled>
+    <userVisible><common>true</common></userVisible>
   <items xsi:type="form:Button">
     <name>ФормаДобавитьЗанятие</name>
     <id>26</id>
@@ -210,10 +236,20 @@
   </items>
     <type>UsualGroup</type>
     <extInfo xsi:type="form:UsualGroupExtInfo">
-      <group>HorizontalIfPossible</group>
+      <group>AlwaysHorizontal</group>
       <behavior>Auto</behavior>
       <representation>None</representation>
-      <throughAlign>Auto</throughAlign>
+      <united>true</united>
+      <throughAlign>DontUse</throughAlign>
+    </extInfo>
+  </items>
+    <type>UsualGroup</type>
+    <extInfo xsi:type="form:UsualGroupExtInfo">
+      <group>AlwaysHorizontal</group>
+      <behavior>Auto</behavior>
+      <representation>None</representation>
+      <united>true</united>
+      <throughAlign>DontUse</throughAlign>
     </extInfo>
   </items>
   <items xsi:type="form:FormGroup">
@@ -258,6 +294,7 @@
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
     <extInfo xsi:type="form:InputFieldExtInfo">
+      <width>28</width>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
       <wrap>true</wrap>
@@ -303,6 +340,7 @@
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
     <extInfo xsi:type="form:InputFieldExtInfo">
+      <width>20</width>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
       <wrap>true</wrap>
@@ -348,6 +386,7 @@
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
     <extInfo xsi:type="form:InputFieldExtInfo">
+      <width>20</width>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
       <wrap>true</wrap>
@@ -359,10 +398,11 @@
   </items>
     <type>UsualGroup</type>
     <extInfo xsi:type="form:UsualGroupExtInfo">
-      <group>HorizontalIfPossible</group>
+      <group>AlwaysHorizontal</group>
       <behavior>Auto</behavior>
       <representation>None</representation>
-      <throughAlign>Auto</throughAlign>
+      <united>true</united>
+      <throughAlign>DontUse</throughAlign>
     </extInfo>
   </items>
   <items xsi:type="form:FormField">
