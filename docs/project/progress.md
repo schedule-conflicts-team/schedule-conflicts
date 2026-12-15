@@ -114,3 +114,10 @@
 | 14.12 | Контрольные наборы расписания | [#190](https://github.com/schedule-conflicts-team/schedule-conflicts/pull/190) |
 | 15.12 | DoR/DoD, план коммуникаций, исключение стандарта для записки | [#200](https://github.com/schedule-conflicts-team/schedule-conflicts/pull/200)-[#202](https://github.com/schedule-conflicts-team/schedule-conflicts/pull/202) |
 | 15.12 | ADR-0002-0004, версии стека, словарь PostgreSQL, связь рисков с решениями | [#205](https://github.com/schedule-conflicts-team/schedule-conflicts/pull/205), [#207](https://github.com/schedule-conflicts-team/schedule-conflicts/pull/207), [#209](https://github.com/schedule-conflicts-team/schedule-conflicts/pull/209), [#212](https://github.com/schedule-conflicts-team/schedule-conflicts/pull/212), [#214](https://github.com/schedule-conflicts-team/schedule-conflicts/pull/214), [#216](https://github.com/schedule-conflicts-team/schedule-conflicts/pull/216) |
+
+## Протоколы встреч
+
+| № | Дата | Запись |
+|---|---|---|
+| 1 | 14.11.2026 | [Публикация расписания полным снимком](meetings/2026-11-14-schedule-publication.md) |
+| 2 | 14.12.2026 | [Проверка проекта и подготовка к защите](meetings/2026-12-14-defense-preparation.md) |
