@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+
+if [[ ${ONEC_ACTIVATION:-} != 1 ]]; then
+    echo >&2 'Start Compose with compose.activation.yaml first'
+    exit 1
+fi
+
+session=$(mktemp -d)
+trap 'kill "${client_pid:-}" "${vnc_pid:-}" 2>/dev/null || true; wait || true; rm -rf -- "$session"' EXIT
+trap 'exit 143' TERM
+trap 'exit 130' INT
+trap 'exit 129' HUP
+
+export DISPLAY=:1 XAUTHORITY="$session/Xauthority" LIBGL_ALWAYS_SOFTWARE=1
+touch "$XAUTHORITY"
+xauth add "$DISPLAY" MIT-MAGIC-COOKIE-1 "$(mcookie)"
+
+password=$(od -An -N4 -tx4 /dev/urandom | tr -d ' \n')
+printf '%s\n' "$password" | tigervncpasswd -f > "$session/vnc.pass"
+Xtigervnc "$DISPLAY" -auth "$XAUTHORITY" -nolisten tcp -localhost no \
+    -SecurityTypes VncAuth -PasswordFile "$session/vnc.pass" \
+    -geometry 1280x800 -depth 24 -rfbport 5901 &
+vnc_pid=$!
+
+for attempt in {1..50}; do
+    if xdpyinfo >/dev/null 2>&1; then
+        break
+    fi
+    kill -0 "$vnc_pid"
+    sleep 0.1
+done
+xdpyinfo >/dev/null
+
+ibcmd infobase create --db-path="$session/infobase" --data="$session/server"
+printf 'Одноразовый пароль VNC: %s\n' "$password"
+LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 1cv8 DESIGNER /F "$session/infobase" &
+client_pid=$!
+wait -n "$client_pid" "$vnc_pid"

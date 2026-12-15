@@ -1,0 +1,23 @@
+name: schedule-1c-local
+
+services:
+  onec:
+    image: schedule-1c-local:${ONEC_VERSION:-8.3.27.2342}
+    platform: linux/amd64
+    hostname: schedule-1c
+    init: true
+    stop_signal: SIGINT
+    stop_grace_period: 30s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports:
+      - "127.0.0.1:${ONEC_HTTP_PORT:-8314}:8314"
+    volumes:
+      - data:/data
+      - licenses:/var/1C/licenses
+      - profile:/home/onec/.1cv8
+
+volumes:
+  data:
+  licenses:
+  profile:

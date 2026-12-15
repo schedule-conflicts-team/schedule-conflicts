@@ -1,0 +1,6 @@
+services:
+  onec:
+    environment:
+      ONEC_ACTIVATION: "1"
+    ports:
+      - "127.0.0.1:${ONEC_VNC_PORT:-15901}:5901"
